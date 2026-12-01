@@ -40,3 +40,19 @@ class EnvelopeTests(unittest.TestCase):
         ingest = LabIngest(self.keys)
         events = [ingest.accept(sign(e, self.keys[e.institution])) for e in scenario()]
         self.assertEqual(analyze(events), analyze(scenario()))
+
+class TenantEnvelopeTests(unittest.TestCase):
+    def test_tenant_binding(self):
+        from lightshield.envelope import sign_for_tenant,verify_for_tenant
+        e=scenario()[0]
+        keys={e.institution:b"a"*32}
+        env=sign_for_tenant(e,"LAB-A",keys[e.institution])
+        self.assertEqual(verify_for_tenant(env,"LAB-A",keys),e)
+        with self.assertRaises(ValueError): verify_for_tenant(env,"LAB-B",keys)
+        env["tenant"]="LAB-B"
+        with self.assertRaises(ValueError): verify_for_tenant(env,"LAB-B",keys)
+    def test_legacy_rejected(self):
+        from lightshield.envelope import verify_for_tenant
+        e=scenario()[0]
+        keys={e.institution:b"a"*32}
+        with self.assertRaises(ValueError): verify_for_tenant(sign(e,keys[e.institution]),"LAB-A",keys)

@@ -51,3 +51,25 @@ class LabIngest:
             return None
         self._seen[event.id] = event
         return event
+
+def sign_for_tenant(event, tenant, key):
+    """Bind the existing institution envelope to an explicit synthetic tenant."""
+    if not isinstance(tenant,str) or not re.fullmatch(r"LAB-[A-Z0-9-]{1,40}",tenant):
+        raise ValueError("Invalid tenant")
+    payload={"version":2,"tenant":tenant,"inner":sign(event,key)}
+    return {**payload,"signature":signature(payload,key)}
+
+def verify_for_tenant(envelope,tenant,keys):
+    if not isinstance(envelope,dict) or set(envelope)!={"version","tenant","inner","signature"} or type(envelope["version"]) is not int or envelope["version"]!=2:
+        raise ValueError("Tenant-bound envelope required")
+    if envelope["tenant"]!=tenant:
+        raise ValueError("Tenant mismatch")
+    inner=envelope["inner"]
+    event=verify(inner,keys)
+    tag=envelope["signature"]
+    if not isinstance(tag,str) or not re.fullmatch("[0-9a-f]{64}",tag):
+        raise ValueError("Invalid tenant signature")
+    payload={k:envelope[k] for k in ("version","tenant","inner")}
+    if not hmac.compare_digest(tag,signature(payload,keys[event.institution])):
+        raise ValueError("Invalid tenant signature")
+    return event

@@ -13,3 +13,10 @@ The demo uses nine fictional events, three fictional institutions and determinis
 The SHA-256 chain detects changes against a trusted head; it does not establish legal custody, independent anchoring or authorship. It is not a production evidence vault.
 
 See docs/EXECUTION_BACKLOG.md, docs/SECURITY.md and docs/CHECKPOINT.md.
+
+## Integrated synthetic lab
+```sh
+python3 -m lightshield.lab
+python3 -m lightshield.evaluate
+```
+The integrated run creates a temporary private SQLite database and random ephemeral keys; it verifies the export internally, then writes a summary and evaluation to build/. It is not a persistent service. The store is logically scoped by tenant but requires real authentication, production tenant-specific key provisioning, encryption, retention controls and resource limits before accepting untrusted input. Trusted caller roles are not authenticated user identities.

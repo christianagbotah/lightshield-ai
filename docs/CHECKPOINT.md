@@ -2,3 +2,7 @@
 Version 0.1: isolated synthetic proof of concept. Next: CI evidence, threat model and secure event ingestion design. No real institutional integration or operational deployment. All unresolved production gates are recorded in EXECUTION_BACKLOG.md.
 
 Version 0.2: lab-only HMAC envelope verification, source binding, in-memory replay rejection and initial threat model added. Durable replay protection, production signatures, independent threat model review and operational integrations remain open.
+
+Version 0.3 (feature branch): SQLite lab ingestion, case review separation, audit chain, authenticated export, synthetic evaluation and integrated offline lab command. Real authorization, production key provisioning, database encryption, independently anchored custody and operational load testing are not complete. Caller-supplied roles are trusted local test objects only. The synthetic corpus deliberately contains a false-positive example; reported metrics are not production accuracy.
+
+Lab tenant-bound envelope v2 now rejects cross-tenant replay, tenant-tag substitution and legacy unbound envelopes at durable ingestion. Production key issuance, rotation and revocation remain open.
