@@ -9,7 +9,7 @@ from contextlib import contextmanager
 from dataclasses import asdict
 from pathlib import Path
 from lightshield.core import Event, canonical, digest, analyze, INSTITUTIONS
-from lightshield.envelope import verify
+from lightshield.envelope import verify_for_tenant
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS events (
@@ -89,7 +89,7 @@ class LabStore:
             if len(raw)>16384:
                 return self._reject("SIZE",fingerprint,now)
             try:
-                event = verify(envelope,self.keys)
+                event = verify_for_tenant(envelope,self.tenant,self.keys)
             except (ValueError,TypeError,KeyError,AttributeError,OverflowError):
                 return self._reject("INVALID_ENVELOPE",fingerprint,now)
             body = canonical(asdict(event)).decode()

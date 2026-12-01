@@ -4,7 +4,7 @@ import secrets
 import tempfile
 from pathlib import Path
 from lightshield.core import scenario,INSTITUTIONS
-from lightshield.envelope import sign
+from lightshield.envelope import sign_for_tenant
 from lightshield.store import LabStore
 from lightshield.cases import Actor,Cases
 from lightshield.export import package,verify_package
@@ -18,8 +18,8 @@ def run():
         store=LabStore(Path(td)/"events.sqlite","LAB-NATIONAL",keys)
         try:
             for event in scenario():
-                assert store.ingest(sign(event,keys[event.institution]))=="ACCEPTED"
-            assert store.ingest(sign(scenario()[0],keys[scenario()[0].institution]))=="DUPLICATE"
+                assert store.ingest(sign_for_tenant(event,"LAB-NATIONAL",keys[event.institution]))=="ACCEPTED"
+            assert store.ingest(sign_for_tenant(scenario()[0],"LAB-NATIONAL",keys[scenario()[0].institution]))=="DUPLICATE"
             cases=Cases(store)
             analyst=Actor("LAB-USER-ANALYST","ANALYST")
             supervisor=Actor("LAB-USER-SUPERVISOR","SUPERVISOR")

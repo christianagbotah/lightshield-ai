@@ -9,8 +9,8 @@ Completion requires evidence; prototypes are not production acceptance.
 - [x] Add automated tests and CI definition; remote CI outcome tracked separately.
 - [x] Draft initial threat model and lab-only source-bound HMAC envelopes with in-memory replay rejection.
 - [ ] Independent threat model review and dependency/secret scanning.
-- [x] Lab SQLite ingestion, tenant-scoped queries, HMAC verification, durable deduplication, schema version, per-source accepted-event rate limit and quarantine fingerprints.
-- [ ] Production tenant-bound credentials, global resource limits, quarantine retention, concurrency/load validation and asymmetric signature rotation.
+- [x] Lab SQLite ingestion, tenant-scoped queries, HMAC verification, durable deduplication, schema version, per-source accepted-event rate limit and quarantine fingerprints; tenant-bound HMAC envelope v2.
+- [ ] Production tenant-specific key provisioning, global resource limits, quarantine retention, concurrency/load validation and asymmetric signature rotation.
 - [x] Lab case lifecycle, trusted-caller role checks, independent review, audit chaining and HMAC evidence export verification.
 - [ ] Implement real authenticated identities, MFA, enforceable tenant authorization, retention, encrypted evidence storage, asymmetric signing and external anchoring.
 - [x] Initial labelled synthetic scenario corpus with explicit legitimate-transfer false-positive case and precision/recall/timing metrics.

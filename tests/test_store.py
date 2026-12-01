@@ -4,7 +4,7 @@ from pathlib import Path
 from dataclasses import replace
 from copy import deepcopy
 from lightshield.core import scenario
-from lightshield.envelope import sign
+from lightshield.envelope import sign_for_tenant
 from lightshield.store import LabStore, verify_audit
 
 class StoreTests(unittest.TestCase):
@@ -16,7 +16,7 @@ class StoreTests(unittest.TestCase):
         self.addCleanup(self.tmp.cleanup)
         self.addCleanup(lambda:self.store.close())
     def signed(self,e):
-        return sign(e,self.keys[e.institution])
+        return sign_for_tenant(e,"LAB-A",self.keys[e.institution])
     def test_persistence(self):
         e=scenario()[0]
         self.assertEqual(self.store.ingest(self.signed(e)),"ACCEPTED")
@@ -30,12 +30,13 @@ class StoreTests(unittest.TestCase):
         try:
             self.assertEqual(other.events(),[])
             self.assertEqual(other.audit(),[])
-            self.assertEqual(other.ingest(self.signed(scenario()[0])),"ACCEPTED")
+            self.assertEqual(other.ingest(self.signed(scenario()[0])),"REJECTED:INVALID_ENVELOPE")
+            self.assertEqual(other.ingest(sign_for_tenant(scenario()[0],"LAB-B",self.keys[scenario()[0].institution])),"ACCEPTED")
         finally: other.close()
         self.assertEqual(len(self.store.events()),1)
     def test_invalid_quarantine(self):
         env=self.signed(scenario()[0])
-        env["event"]["amount_minor"]=999
+        env["inner"]["event"]["amount_minor"]=999
         self.assertEqual(self.store.ingest(env),"REJECTED:INVALID_ENVELOPE")
         self.assertEqual(self.store.events(),[])
         self.assertEqual(self.store.quarantine()[0][0],"INVALID_ENVELOPE")

@@ -2,7 +2,7 @@ import unittest,tempfile
 from pathlib import Path
 from copy import deepcopy
 from lightshield.core import scenario
-from lightshield.envelope import sign
+from lightshield.envelope import sign_for_tenant
 from lightshield.store import LabStore
 from lightshield.cases import Actor,Cases
 from lightshield.export import package,verify_package
@@ -15,7 +15,7 @@ class CaseTests(unittest.TestCase):
         self.path=Path(self.tmp.name)/"test.sqlite"
         self.store=LabStore(self.path,"LAB-A",self.keys)
         self.addCleanup(self.store.close)
-        for e in scenario(): self.store.ingest(sign(e,self.keys[e.institution]))
+        for e in scenario(): self.store.ingest(sign_for_tenant(e,"LAB-A",self.keys[e.institution]))
         self.cases=Cases(self.store)
         self.analyst=Actor("LAB-USER-A","ANALYST")
         self.supervisor=Actor("LAB-USER-B","SUPERVISOR")

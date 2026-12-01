@@ -19,4 +19,4 @@ See docs/EXECUTION_BACKLOG.md, docs/SECURITY.md and docs/CHECKPOINT.md.
 python3 -m lightshield.lab
 python3 -m lightshield.evaluate
 ```
-The integrated run creates a temporary private SQLite database and random ephemeral keys; it verifies the export internally, then writes a summary and evaluation to build/. It is not a persistent service. The store is logically scoped by tenant but requires real authentication, tenant-bound credentials, encryption, retention controls and resource limits before accepting untrusted input. Trusted caller roles are not authenticated user identities.
+The integrated run creates a temporary private SQLite database and random ephemeral keys; it verifies the export internally, then writes a summary and evaluation to build/. It is not a persistent service. The store is logically scoped by tenant but requires real authentication, production tenant-specific key provisioning, encryption, retention controls and resource limits before accepting untrusted input. Trusted caller roles are not authenticated user identities.
