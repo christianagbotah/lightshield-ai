@@ -9,9 +9,12 @@ Completion requires evidence; prototypes are not production acceptance.
 - [x] Add automated tests and CI definition; remote CI outcome tracked separately.
 - [x] Draft initial threat model and lab-only source-bound HMAC envelopes with in-memory replay rejection.
 - [ ] Independent threat model review and dependency/secret scanning.
-- [ ] Implement durable tenant-scoped ingestion, signed event envelopes, replay protection, schema versioning, rate limits and event quarantine.
-- [ ] Implement isolated persistence, authentication, MFA, role separation, case audit, retention and evidence export with signatures and external anchoring.
-- [ ] Build scenario expansion and labelled synthetic corpus; measure false positives, latency, recall, and failure modes.
+- [x] Lab SQLite ingestion, tenant-scoped queries, HMAC verification, durable deduplication, schema version, per-source accepted-event rate limit and quarantine fingerprints.
+- [ ] Production tenant-bound credentials, global resource limits, quarantine retention, concurrency/load validation and asymmetric signature rotation.
+- [x] Lab case lifecycle, trusted-caller role checks, independent review, audit chaining and HMAC evidence export verification.
+- [ ] Implement real authenticated identities, MFA, enforceable tenant authorization, retention, encrypted evidence storage, asymmetric signing and external anchoring.
+- [x] Initial labelled synthetic scenario corpus with explicit legitimate-transfer false-positive case and precision/recall/timing metrics.
+- [ ] Expand independent corpus, load and failure testing; validate representative data only under written authority.
 ## P1 — defensive intelligence
 - [ ] Develop privacy-preserving institutional identity correlation with reviewed data-sharing design.
 - [ ] Connect approved lab-only security telemetry; develop correlation rules and threat feeds with provenance.
