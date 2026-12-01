@@ -7,6 +7,7 @@ Completion requires evidence; prototypes are not production acceptance.
 - [x] Implement idempotent event replay, evidence hashing and head verification.
 - [x] Create responsive offline dashboard and JSON report.
 - [x] Add automated tests and CI definition; remote CI outcome tracked separately.
+- [x] Draft initial threat model and lab-only source-bound HMAC envelopes with in-memory replay rejection.
 - [ ] Independent threat model review and dependency/secret scanning.
 - [ ] Implement durable tenant-scoped ingestion, signed event envelopes, replay protection, schema versioning, rate limits and event quarantine.
 - [ ] Implement isolated persistence, authentication, MFA, role separation, case audit, retention and evidence export with signatures and external anchoring.

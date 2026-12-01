@@ -23,11 +23,13 @@ def digest(value):
     return hashlib.sha256(canonical(value)).hexdigest()
 
 def validate(event):
+    if not all(isinstance(v, str) for v in (event.id, event.institution, event.kind, event.subject, event.timestamp)):
+        raise ValueError("Invalid string field")
     if event.institution not in INSTITUTIONS or event.kind not in KINDS:
         raise ValueError("Unrecognised synthetic source or event kind")
     if not event.id.startswith("DEMO-") or not event.subject.startswith("SYN-"):
         raise ValueError("Synthetic identifiers required")
-    if not isinstance(event.amount_minor, int) or event.amount_minor < 0:
+    if type(event.amount_minor) is not int or event.amount_minor < 0:
         raise ValueError("Invalid amount")
     dt = datetime.fromisoformat(event.timestamp)
     if dt.utcoffset() != timedelta(0):
@@ -70,6 +72,7 @@ def analyze(events):
                        "recommended_action": response, "status": "REVIEW_REQUIRED"})
     for subject in sorted({e.subject for e in events}):
         group = [e for e in events if e.subject == subject]
+        cross_alerted = False
         for idx, end in enumerate(group):
             window = [e for e in group[:idx+1] if validate(end) - validate(e) <= timedelta(minutes=10)]
             failures = [e for e in window if e.kind == "login_failed"]
@@ -78,11 +81,11 @@ def analyze(events):
                 alert("AUTH_ANOMALY", "HIGH", subject, failures+[end],
                       "Successful login after repeated failures within ten minutes.",
                       "Review authentication logs; request additional verification.")
-            if end.kind == "transfer" and len({e.institution for e in transfers}) >= 2:
+            if not cross_alerted and end.kind == "transfer" and len({e.institution for e in transfers}) >= 2:
                 alert("CROSS_INSTITUTION", "HIGH", subject, transfers,
                       "Synthetic linked beneficiary observed at multiple institutions within ten minutes.",
                       "Review linked transaction evidence and notify authorised analysts.")
-                break
+                cross_alerted = True
         for e in group:
             if e.kind == "ledger_mismatch":
                 alert("LEDGER_INTEGRITY", "CRITICAL", subject, [e],
