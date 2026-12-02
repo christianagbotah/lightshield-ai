@@ -47,6 +47,14 @@ class Portal:
             if self._export_key is None: raise RuntimeError("No export key configured")
             return package(self._store,actor,self._export_key)
 
+    def export_v2(self,token,signer):
+        # Trusted local caller supplies the lab signing role, never a remote request.
+        from lightshield.export_v2 import package_v2
+        with self._store.transaction():
+            actor=self.identity.actor(token,{"AUDITOR"})
+            if self._custody is None: raise RuntimeError("Custody unavailable")
+            return package_v2(self._store,actor,self._custody,signer)
+
     def investigation(self,token,alert_id):
         from lightshield.investigation import relationship_graph,risk_recommendation
         report=self.report(token)
