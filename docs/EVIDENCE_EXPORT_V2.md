@@ -43,3 +43,8 @@ trusted key/head must be distributed outside the package. A compromised signer o
 unanchored audit history is not addressed by this prototype. No legal custody
 certification, external timestamp authority, institutional integration or real
 customer-data approval is claimed.
+
+Connector extension: source envelopes may now be HMAC v2 or Ed25519 v3.
+For mixed exports pass both trusted source_keys and connector_keys to the Python
+verifier. See INSTITUTION_CONNECTOR.md. The standalone CLI remains an
+audit-attestation verifier, not a source-signature verifier.

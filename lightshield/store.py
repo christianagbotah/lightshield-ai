@@ -9,7 +9,7 @@ from contextlib import contextmanager
 from dataclasses import asdict
 from pathlib import Path
 from lightshield.core import Event, canonical, digest, analyze, INSTITUTIONS
-from lightshield.envelope import verify_for_tenant
+from lightshield.connector import ConnectorRegistry, bounded_shape as connector_shape, verify_source
 
 MAX_ENVELOPE_BYTES=16384
 
@@ -40,7 +40,7 @@ CREATE TABLE IF NOT EXISTS cases (
 class LabStore:
     def __init__(self, path, tenant, keys, *, limit=120, max_events=1000,
                  max_audit=10000, max_quarantine=1000, attempt_limit=600,
-                 audit_reserve=1000):
+                 audit_reserve=1000, connector_keys=None):
         if not isinstance(tenant,str) or not re.fullmatch(r"LAB-[A-Z0-9-]{1,40}",tenant):
             raise ValueError("Synthetic tenant required")
         if not keys or not set(keys) <= INSTITUTIONS or any(type(k) is not bytes or len(k)<32 for k in keys.values()) or len(set(keys.values()))!=len(keys):
@@ -52,6 +52,8 @@ class LabStore:
                 raise ValueError("Invalid lab capacity")
         if type(audit_reserve) is not int or not 0<audit_reserve<max_audit:
             raise ValueError("Invalid audit reserve")
+        if connector_keys is not None and not isinstance(connector_keys,ConnectorRegistry):raise ValueError('Trusted connector registry required')
+        self.connector_keys=connector_keys if connector_keys is not None else ConnectorRegistry()
         self.tenant, self.keys, self.limit = tenant, dict(keys), limit
         self.max_events,self.max_audit,self.max_quarantine=max_events,max_audit,max_quarantine
         self.attempt_limit,self.audit_reserve=attempt_limit,audit_reserve
@@ -131,6 +133,7 @@ class LabStore:
     def _bounded_shape(envelope):
         # Only the narrow envelope schema is serialized, avoiding arbitrary nested
         # object graphs and huge strings at the local ingestion boundary.
+        if type(envelope) is dict and envelope.get("version")==3:return connector_shape(envelope)
         if type(envelope) is not dict or len(envelope)!=4 or set(envelope)!={"version","tenant","inner","signature"}:return False
         inner=envelope["inner"]
         if type(inner) is not dict or len(inner)!=4 or set(inner)!={"version","source","event","signature"}:return False
@@ -181,7 +184,7 @@ class LabStore:
             if len(raw)>MAX_ENVELOPE_BYTES:
                 return self._reject("SIZE",fingerprint,now)
             try:
-                event=verify_for_tenant(envelope,self.tenant,self.keys)
+                event=verify_source(envelope,self.tenant,self.keys,self.connector_keys,now=now)
             except (ValueError,TypeError,KeyError,AttributeError,OverflowError):
                 return self._reject("INVALID_ENVELOPE",fingerprint,now)
             body=canonical(asdict(event)).decode()
