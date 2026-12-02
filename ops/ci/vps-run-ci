@@ -13,6 +13,14 @@ flock -n 9 || { echo "Another LightShield CI run is active"; exit 3; }
 git -C "$REPO" cat-file -e "$SHA^{commit}"
 test "$(git -C "$REPO" rev-parse "$SHA^{commit}")" = "$SHA"
 test "$(gh api "repos/$SLUG/actions/permissions" --jq .enabled)" = false || { echo "GitHub Actions must stay disabled"; exit 4; }
+# Admission check is installed and controlled outside the source being tested.
+if /usr/bin/python3.11 "$BASE/control/resource-guard.py"; then
+  :
+else
+  rc=$?
+  echo "CI not started: admission guard exit $rc"
+  exit "$rc"
+fi
 sha256sum -c "$BASE/control/wheelhouse.sha256"
 RUN=$(mktemp -d "$BASE/runs/$SHA.XXXXXXXX")
 chmod 0755 "$RUN"

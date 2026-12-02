@@ -25,3 +25,7 @@ On 2026-12-02, the VPS runner tested exact commit `a9b9cf2956579d6fe3e8aa8f95b1a
 5. Leave Actions disabled. Do not add hosted workflows, upload CI artifacts to GitHub, reuse another project's runner, or enable automatic execution from untrusted webhooks.
 
 The status gate is an operator policy at present; automatic PR triggers, enforced branch-protection checks, production packaging and CD have not been enabled or verified. New dependencies require review and wheelhouse maintenance. Monitor disk usage and periodically archive/prune obsolete CI logs under the approved storage policy; no production data is involved.
+
+## Shared VPS resource admission (2026-12-02)
+
+Before creating a test workspace, the trusted runner checks live load, available memory and disk. It defers with exit 75 when one-minute load is at or above the CPU count, available RAM is below 4 GiB, disk free is below 40 GiB, or disk utilization reaches 85%. A deferred job has not passed; do not merge until the exact SHA receives successful CI. The guard is a conservative starting policy for LightShield only, not a global scheduler or hard cgroup limit. The dedicated lock still serializes LightShield jobs. Other projects must independently coordinate their workloads before a global queue is introduced.
