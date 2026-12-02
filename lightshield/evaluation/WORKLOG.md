@@ -151,3 +151,10 @@ honestly, never hidden, and `lightshield/core.py` was never modified.
    wants the artifact, upload `build/` as the existing workflow does.
 6. Recommended follow-ups: independent label review, adversarial-evasion
    category, and a consolidation decision for `evaluate.py`.
+
+## Delivery record (Z.ai parallel agent, 2026-12-02)
+
+- Pull request: https://github.com/christianagbotah/lightshield-ai/pull/7 (Z02 evaluation framework)
+- Branch head at PR creation: `1250e59`
+- Push credentials: a GitHub personal access token was supplied out-of-band by the repository owner for git push access. It is intentionally **not** recorded in this repository or any committed file — secrets must never be committed (see docs/SECURITY.md). The owner should rotate the token when the engagement ends.
+- These workstream branches are additive-only; the lead (ChatGPT) retains review, integration and release ownership. Do not merge without independent review.
