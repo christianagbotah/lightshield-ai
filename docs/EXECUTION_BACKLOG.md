@@ -15,6 +15,8 @@ Completion requires evidence; prototypes are not production acceptance.
 - [x] Lab case lifecycle, trusted-caller role checks, independent review, audit chaining and HMAC evidence export verification.
 - [x] Local lab password authentication (scrypt), TOTP MFA, replay prevention, account lockout, hashed session tokens, expiry/revocation and transactional role/tenant authorization facade.
 - [x] Lab AES-GCM OTP and case snapshot encryption, original signed-envelope capture, snapshot audit linkage and Ed25519 checkpoint verification.
+- [x] Synthetic v2 evidence package: audit-committed report, lifecycle and complete snapshots/envelopes, detached signature and offline verification with independently supplied trust inputs; see `docs/EVIDENCE_EXPORT_V2.md`.
+- [ ] Independent checkpoint distribution, institution asymmetric signatures, versioned rules/verification, encrypted evidence transfer and external custody acceptance.
 - [x] Draft enterprise OIDC/SSO identity architecture for review.
 - [ ] Enterprise OIDC/SSO integration, phishing-resistant MFA, secure operator enrollment and recovery, HSM/key custody, distributed throttles, retention, encryption of remaining event storage and independent external anchoring.
 - [x] Initial labelled synthetic scenario corpus with explicit legitimate-transfer false-positive case and precision/recall/timing metrics.

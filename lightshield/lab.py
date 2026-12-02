@@ -13,6 +13,7 @@ from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 from lightshield.portal import Portal
 import time
 from lightshield.export import verify_package
+from lightshield.export_v2 import verify_package_v2
 from lightshield.demo import render
 from lightshield.evaluate import evaluate
 
@@ -49,16 +50,19 @@ def run():
             signer=Ed25519PrivateKey.generate()
             checkpoint=sign_checkpoint(signer,store.tenant,store.audit())
             checkpoint_verified=verify_checkpoint(signer.public_key(),checkpoint,store.tenant,store.audit(),head)
-            if not verified or not checkpoint_verified: raise RuntimeError("Evidence verification failed")
+            v2=portal.export_v2(auditor,signer)
+            v2_head=store.audit()[-1]["hash"]
+            v2_verified=verify_package_v2(v2,signer.public_key(),store.tenant,v2_head,source_keys=keys)
+            if not verified or not checkpoint_verified or not v2_verified: raise RuntimeError("Evidence verification failed")
             summary={"mode":"SYNTHETIC_ONLY","events":len(store.events()),"cases":portal.list_cases(auditor),
-                     "audit_records":len(store.audit()),"export_verified_in_process":verified,"audit_head":head,
+                     "audit_records":len(store.audit()),"export_verified_in_process":verified,"v2_export_verified":v2_verified,"audit_head":v2_head,
                      "limitation":"Ephemeral demonstration keys; export verification only in this process. No independent anchor."}
             output=Path("build");output.mkdir(exist_ok=True)
             (output/"index.html").write_text(render(store.report()),encoding="utf-8")
             (output/"lab-summary.json").write_text(json.dumps(summary,indent=2),encoding="utf-8")
             (output/"evaluation.json").write_text(json.dumps(evaluate(),indent=2),encoding="utf-8")
             (output/"investigations.json").write_text(json.dumps(investigations,indent=2),encoding="utf-8")
-            (output/"custody-summary.json").write_text(json.dumps({"mode":"SYNTHETIC_ONLY","snapshot_count":len(snapshots),"signature_verified_in_process":checkpoint_verified,"snapshot_digests":[s["digest"] for s in snapshots],"limitation":"Ephemeral local signer; no independent external anchor."},indent=2),encoding="utf-8")
+            (output/"custody-summary.json").write_text(json.dumps({"mode":"SYNTHETIC_ONLY","snapshot_count":len(snapshots),"signature_verified_in_process":checkpoint_verified,"v2_export_verified":v2_verified,"snapshot_digests":[s["digest"] for s in snapshots],"limitation":"Ephemeral local signer; no independent external anchor."},indent=2),encoding="utf-8")
             print(json.dumps(summary,indent=2))
         finally: store.close()
 
