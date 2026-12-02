@@ -254,3 +254,10 @@ passing:
 - Follow-up candidates (out of Z01 scope): automated browser tests in CI,
   unit tests for the pure-JS SHA-256/canonical-JSON helpers, multilingual
   copy, keyboard shortcuts help overlay.
+
+## Delivery record (Z.ai parallel agent, 2026-12-02)
+
+- Pull request: https://github.com/christianagbotah/lightshield-ai/pull/6 (Z01 command centre UI)
+- Branch head at PR creation: `355f625`
+- Push credentials: a GitHub personal access token was supplied out-of-band by the repository owner for git push access. It is intentionally **not** recorded in this repository or any committed file — secrets must never be committed (see docs/SECURITY.md). The owner should rotate the token when the engagement ends.
+- These workstream branches are additive-only; the lead (ChatGPT) retains review, integration and release ownership. Do not merge without independent review.
