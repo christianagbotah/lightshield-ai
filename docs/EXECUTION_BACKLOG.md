@@ -40,3 +40,8 @@ Completion requires evidence; prototypes are not production acceptance.
 - [ ] Citizen reporting and verified warnings, multilingual accessibility, mobile and USSD feasibility.
 - [ ] Commercial licensing, deployment management, institutional onboarding, SLA, support and audit exports.
 - [ ] Multi-site production infrastructure and independent disaster recovery; regulatory approval before live integration.
+
+## Core follow-up — 2026-12-02
+- [x] Bounded synthetic ingestion, durable attempt budget, per-tenant event/quarantine/audit caps, duplicate-field rejection, concurrent admission tests; see docs/INGESTION_LIMITS.md.
+- [ ] Database-wide resource bounds, audited suppression monitoring, externally anchored retention/rotation, distributed throttling and failure/load qualification.
+- [ ] Review Z01/Z02/Z03 separately, then integrate on verified commits; no hosted CI.
