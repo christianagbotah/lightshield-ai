@@ -1,0 +1,52 @@
+#!/bin/bash
+# Operator-controlled VPS CI. Only execute a specifically reviewed commit.
+set -euo pipefail
+umask 077
+BASE=/var/lib/lightshield-ci
+REPO=/home/lightworld/workspaces/lightshield-ai
+SLUG=christianagbotah/lightshield-ai
+CONTEXT=lightshield/vps-ci
+SHA=${1:?Supply a reviewed, full 40-character commit SHA}
+[[ "$SHA" =~ ^[0-9a-f]{40}$ ]] || { echo "Invalid commit SHA"; exit 2; }
+exec 9>"$BASE/control/run.lock"
+flock -n 9 || { echo "Another LightShield CI run is active"; exit 3; }
+git -C "$REPO" cat-file -e "$SHA^{commit}"
+test "$(git -C "$REPO" rev-parse "$SHA^{commit}")" = "$SHA"
+test "$(gh api "repos/$SLUG/actions/permissions" --jq .enabled)" = false || { echo "GitHub Actions must stay disabled"; exit 4; }
+sha256sum -c "$BASE/control/wheelhouse.sha256"
+RUN=$(mktemp -d "$BASE/runs/$SHA.XXXXXXXX")
+chmod 0755 "$RUN"
+ARCHIVE="$RUN/source.tar"
+git -C "$REPO" archive --format=tar "$SHA" > "$ARCHIVE"
+chmod 0444 "$ARCHIVE"
+trap 'unlink "$ARCHIVE" 2>/dev/null || true' EXIT
+status() {
+  gh api --method POST "repos/$SLUG/statuses/$SHA" -f state="$1" -f context="$CONTEXT" -f description="$2" --jq '{state,context,description}'
+}
+status pending "Isolated VPS checks running"
+set +e
+timeout --kill-after=10s 180s runuser -u lwrun_lightshield -- env -i PATH=/usr/bin:/bin bwrap   --unshare-user --unshare-pid --unshare-net --unshare-ipc --unshare-uts   --die-with-parent --new-session --cap-drop ALL   --ro-bind /usr /usr --tmpfs /usr/local --symlink usr/bin /bin   --symlink usr/lib64 /lib64 --symlink usr/lib /lib --proc /proc --dev /dev   --tmpfs /tmp --ro-bind "$ARCHIVE" /source.tar --ro-bind "$BASE/wheels" /wheels   --clearenv --setenv PATH /usr/bin:/bin --setenv HOME /tmp --setenv PYTHONDONTWRITEBYTECODE 1   -- /bin/bash -c '
+set -euo pipefail
+ulimit -f 65536
+ulimit -n 256
+test ! -e /home/lightworld
+test ! -e /root/.config/gh
+mkdir /tmp/source
+tar -xf /source.tar -C /tmp/source
+cd /tmp/source
+/usr/bin/python3.11 -m venv /tmp/ci-venv
+/tmp/ci-venv/bin/python -m pip install --no-index --find-links=/wheels --only-binary=:all: -r requirements.txt
+/tmp/ci-venv/bin/python -m pip check
+/tmp/ci-venv/bin/python -m unittest discover -s tests -v
+/tmp/ci-venv/bin/python -m lightshield.demo
+/tmp/ci-venv/bin/python -m lightshield.lab
+' 2>&1 | head -c 4194304 | tee "$RUN/test.log"
+RC=${PIPESTATUS[0]}
+set -e
+if [ "$RC" -eq 0 ]; then
+  status success "VPS isolated tests and synthetic lab passed"
+else
+  status failure "VPS isolated CI failed; inspect operator log"
+fi
+printf 'CI_EXIT=%s\nLOG=%s/test.log\n' "$RC" "$RUN"
+exit "$RC"

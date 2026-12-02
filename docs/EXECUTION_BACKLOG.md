@@ -6,7 +6,8 @@ Completion requires evidence; prototypes are not production acceptance.
 - [x] Implement deterministic correlation: authentication anomalies, linked transfers, ledger mismatches.
 - [x] Implement idempotent event replay, evidence hashing and head verification.
 - [x] Create responsive offline dashboard and JSON report.
-- [x] Add automated tests and CI definition; remote CI outcome tracked separately.
+- [x] Add automated tests and dedicated VPS-only CI; GitHub Actions disabled, baseline exact-SHA status verified. See `docs/VPS_CI.md`.
+- [ ] Evaluate approved automatic CI triggers and enforced PR gate without paid hosted runners or execution of unreviewed commits.
 - [x] Draft initial threat model and lab-only source-bound HMAC envelopes with in-memory replay rejection.
 - [ ] Independent threat model review and dependency/secret scanning.
 - [x] Lab SQLite ingestion, tenant-scoped queries, HMAC verification, durable deduplication, schema version, per-source accepted-event rate limit and quarantine fingerprints; tenant-bound HMAC envelope v2.

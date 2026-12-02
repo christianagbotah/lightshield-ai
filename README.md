@@ -27,3 +27,7 @@ The integrated run creates a temporary private SQLite database and random epheme
 The v0.4 local lab demonstrates password + TOTP MFA, expiring opaque sessions and tenant-scoped role checks through the Portal facade. It is not a network service; trusted operator enrollment and raw store access must never be exposed to remote callers. OTP keys are stored unencrypted in the private lab database. Graph data represents observed synthetic relationships only, not attribution; risk scores are illustrative rules and never execute a financial action.
 
 Version 0.5 adds AES-GCM encryption of synthetic OTP seeds and case snapshots, original envelope capture, and Ed25519 checkpoint verification. Initialize Identity with an explicitly supplied Vault. See docs/EVIDENCE_CUSTODY.md for migration and trust limitations and docs/ENTERPRISE_IDENTITY_DESIGN.md for the proposed production identity boundary.
+
+## CI policy
+
+LightShield remains private. GitHub Actions is disabled; reviewed commits are tested by a dedicated, network-isolated VPS runner. The exact-SHA `lightshield/vps-ci` commit status is the CI evidence. See [the VPS CI runbook](docs/VPS_CI.md). No GitHub-hosted runner or artifact upload is used.
