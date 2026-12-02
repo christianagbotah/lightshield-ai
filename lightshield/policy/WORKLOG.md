@@ -126,3 +126,10 @@ committed; `build/` is gitignored).
 5. If POL-LAB-2 (or any revision) were ever adopted, the demo's band
    migrations (HIGH→CRITICAL etc.) would need explicit human sign-off; the
    rollback simulator exists precisely to make that diff visible.
+
+## Delivery record (Z.ai parallel agent, 2026-12-02)
+
+- Pull request: https://github.com/christianagbotah/lightshield-ai/pull/8 (Z03 policy simulator)
+- Branch head at PR creation: `95ba8ec`
+- Push credentials: a GitHub personal access token was supplied out-of-band by the repository owner for git push access. It is intentionally **not** recorded in this repository or any committed file — secrets must never be committed (see docs/SECURITY.md). The owner should rotate the token when the engagement ends.
+- These workstream branches are additive-only; the lead (ChatGPT) retains review, integration and release ownership. Do not merge without independent review.
