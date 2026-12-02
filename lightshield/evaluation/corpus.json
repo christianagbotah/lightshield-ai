@@ -1,0 +1,2498 @@
+[
+  {
+    "id": "EVAL-0001",
+    "name": "Routine payday activity across accounts",
+    "category": "legitimate",
+    "split": "dev",
+    "expected_rules": [],
+    "author": "Z.ai parallel agent \u2014 workstream Z02",
+    "created": "2026-12-02",
+    "rationale": "Ordinary payday pattern: two benign normal events for one account and two single transfers to distinct beneficiaries, each observed at only one institution. No successful-login-after-failures pattern, no beneficiary shared across institutions, and no reconciliation discrepancy, so no threat definition is met.",
+    "events": [
+      {
+        "id": "DEMO-EVAL-0001-0",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-11-30T09:00:00+00:00",
+        "kind": "normal",
+        "subject": "SYN-ACC-1001",
+        "amount_minor": 0
+      },
+      {
+        "id": "DEMO-EVAL-0001-1",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-11-30T09:01:00+00:00",
+        "kind": "transfer",
+        "subject": "SYN-BEN-SALARY",
+        "amount_minor": 450000
+      },
+      {
+        "id": "DEMO-EVAL-0001-2",
+        "institution": "DEMO-MOMO",
+        "timestamp": "2026-11-30T09:02:30+00:00",
+        "kind": "transfer",
+        "subject": "SYN-BEN-AIRTIME",
+        "amount_minor": 2500
+      },
+      {
+        "id": "DEMO-EVAL-0001-3",
+        "institution": "DEMO-BANK-B",
+        "timestamp": "2026-11-30T09:04:00+00:00",
+        "kind": "normal",
+        "subject": "SYN-ACC-1001",
+        "amount_minor": 0
+      }
+    ],
+    "notes": "Amounts are plausible GHS pesewas: a GHS 4,500 salary credit and a GHS 25 airtime top-up."
+  },
+  {
+    "id": "EVAL-0002",
+    "name": "Shared beneficiary paid across institutions hours apart",
+    "category": "legitimate",
+    "split": "dev",
+    "expected_rules": [],
+    "author": "Z.ai parallel agent \u2014 workstream Z02",
+    "created": "2026-12-02",
+    "rationale": "The same beneficiary receives transfers at two institutions, but 95 minutes apart \u2014 far outside any ten-minute window. The cross-institution threat definition requires the same beneficiary at two or more distinct institutions within a ten-minute window, so it is not met.",
+    "events": [
+      {
+        "id": "DEMO-EVAL-0002-0",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-11-30T09:00:00+00:00",
+        "kind": "transfer",
+        "subject": "SYN-BEN-INVOICE",
+        "amount_minor": 250000
+      },
+      {
+        "id": "DEMO-EVAL-0002-1",
+        "institution": "DEMO-MOMO",
+        "timestamp": "2026-11-30T10:35:00+00:00",
+        "kind": "transfer",
+        "subject": "SYN-BEN-INVOICE",
+        "amount_minor": 25000
+      }
+    ]
+  },
+  {
+    "id": "EVAL-0003",
+    "name": "Recurring subscription charges hours apart",
+    "category": "legitimate",
+    "split": "dev",
+    "expected_rules": [],
+    "author": "Z.ai parallel agent \u2014 workstream Z02",
+    "created": "2026-12-02",
+    "rationale": "Two identical small subscription charges to one beneficiary at a single institution, 45 minutes apart. Neither the distinct-institution requirement nor the ten-minute window of any definition is reached.",
+    "events": [
+      {
+        "id": "DEMO-EVAL-0003-0",
+        "institution": "DEMO-BANK-B",
+        "timestamp": "2026-11-30T21:00:00+00:00",
+        "kind": "transfer",
+        "subject": "SYN-BEN-SUBSCRIPTION",
+        "amount_minor": 990
+      },
+      {
+        "id": "DEMO-EVAL-0003-1",
+        "institution": "DEMO-BANK-B",
+        "timestamp": "2026-11-30T21:45:00+00:00",
+        "kind": "transfer",
+        "subject": "SYN-BEN-SUBSCRIPTION",
+        "amount_minor": 990
+      }
+    ]
+  },
+  {
+    "id": "EVAL-0004",
+    "name": "MoMo wallet top-up and withdrawal",
+    "category": "legitimate",
+    "split": "dev",
+    "expected_rules": [],
+    "author": "Z.ai parallel agent \u2014 workstream Z02",
+    "created": "2026-12-02",
+    "rationale": "Two transfers to one beneficiary within four minutes, but both at the same institution. The cross-institution definition requires two or more distinct institutions, so no threat is present.",
+    "events": [
+      {
+        "id": "DEMO-EVAL-0004-0",
+        "institution": "DEMO-MOMO",
+        "timestamp": "2026-12-01T08:00:00+00:00",
+        "kind": "transfer",
+        "subject": "SYN-BEN-MOMO-01",
+        "amount_minor": 10000
+      },
+      {
+        "id": "DEMO-EVAL-0004-1",
+        "institution": "DEMO-MOMO",
+        "timestamp": "2026-12-01T08:04:00+00:00",
+        "kind": "transfer",
+        "subject": "SYN-BEN-MOMO-01",
+        "amount_minor": 3500
+      }
+    ]
+  },
+  {
+    "id": "EVAL-0005",
+    "name": "Weekly utility autopay at one bank",
+    "category": "legitimate",
+    "split": "dev",
+    "expected_rules": [],
+    "author": "Z.ai parallel agent \u2014 workstream Z02",
+    "created": "2026-12-02",
+    "rationale": "Recurring utility autopay to the same beneficiary at a single institution within six minutes. One institution cannot satisfy the cross-institution definition, and no other pattern is present.",
+    "events": [
+      {
+        "id": "DEMO-EVAL-0005-0",
+        "institution": "DEMO-BANK-B",
+        "timestamp": "2026-11-27T07:00:00+00:00",
+        "kind": "transfer",
+        "subject": "SYN-BEN-UTILITY",
+        "amount_minor": 12500
+      },
+      {
+        "id": "DEMO-EVAL-0005-1",
+        "institution": "DEMO-BANK-B",
+        "timestamp": "2026-11-27T07:06:00+00:00",
+        "kind": "transfer",
+        "subject": "SYN-BEN-UTILITY",
+        "amount_minor": 12500
+      }
+    ]
+  },
+  {
+    "id": "EVAL-0006",
+    "name": "Clean logins across the morning",
+    "category": "legitimate",
+    "split": "dev",
+    "expected_rules": [],
+    "author": "Z.ai parallel agent \u2014 workstream Z02",
+    "created": "2026-12-02",
+    "rationale": "Successful logins with zero preceding failures. The AUTH_ANOMALY definition requires a success preceded within ten minutes by three or more failures, so nothing fires.",
+    "events": [
+      {
+        "id": "DEMO-EVAL-0006-0",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-12-01T07:00:00+00:00",
+        "kind": "login_success",
+        "subject": "SYN-CUST-2006",
+        "amount_minor": 0
+      },
+      {
+        "id": "DEMO-EVAL-0006-1",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-12-01T07:05:00+00:00",
+        "kind": "login_success",
+        "subject": "SYN-CUST-2006",
+        "amount_minor": 0
+      },
+      {
+        "id": "DEMO-EVAL-0006-2",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-12-01T07:10:00+00:00",
+        "kind": "login_success",
+        "subject": "SYN-CUST-2006",
+        "amount_minor": 0
+      }
+    ]
+  },
+  {
+    "id": "EVAL-0007",
+    "name": "Reconciliation heartbeat, all quiet",
+    "category": "legitimate",
+    "split": "holdout",
+    "expected_rules": [],
+    "author": "Z.ai parallel agent \u2014 workstream Z02",
+    "created": "2026-12-02",
+    "rationale": "A scheduled reconciliation heartbeat reports normal events at three institutions. Only a reported ledger_mismatch would meet the ledger integrity definition; normal events carry no threat.",
+    "events": [
+      {
+        "id": "DEMO-EVAL-0007-0",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-12-01T03:00:00+00:00",
+        "kind": "normal",
+        "subject": "SYN-RECON-2007",
+        "amount_minor": 0
+      },
+      {
+        "id": "DEMO-EVAL-0007-1",
+        "institution": "DEMO-BANK-B",
+        "timestamp": "2026-12-01T03:01:00+00:00",
+        "kind": "normal",
+        "subject": "SYN-RECON-2007",
+        "amount_minor": 0
+      },
+      {
+        "id": "DEMO-EVAL-0007-2",
+        "institution": "DEMO-MOMO",
+        "timestamp": "2026-12-01T03:02:00+00:00",
+        "kind": "normal",
+        "subject": "SYN-RECON-2007",
+        "amount_minor": 0
+      }
+    ]
+  },
+  {
+    "id": "EVAL-0008",
+    "name": "Rent and tuition paid to different beneficiaries",
+    "category": "legitimate",
+    "split": "dev",
+    "expected_rules": [],
+    "author": "Z.ai parallel agent \u2014 workstream Z02",
+    "created": "2026-12-02",
+    "rationale": "Two transfers at different institutions but to distinct beneficiaries identified by distinct subjects. The cross-institution definition keys on the same beneficiary identifier at multiple institutions, which never happens here.",
+    "events": [
+      {
+        "id": "DEMO-EVAL-0008-0",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-11-30T10:00:00+00:00",
+        "kind": "transfer",
+        "subject": "SYN-BEN-RENT",
+        "amount_minor": 300000
+      },
+      {
+        "id": "DEMO-EVAL-0008-1",
+        "institution": "DEMO-MOMO",
+        "timestamp": "2026-11-30T10:05:00+00:00",
+        "kind": "transfer",
+        "subject": "SYN-BEN-TUITION",
+        "amount_minor": 150000
+      }
+    ]
+  },
+  {
+    "id": "EVAL-0009",
+    "name": "Merchant settlement batch",
+    "category": "legitimate",
+    "split": "holdout",
+    "expected_rules": [],
+    "author": "Z.ai parallel agent \u2014 workstream Z02",
+    "created": "2026-12-02",
+    "rationale": "An overnight settlement batch pays three distinct merchants at one institution. Every beneficiary is observed at a single institution, so no definition is met.",
+    "events": [
+      {
+        "id": "DEMO-EVAL-0009-0",
+        "institution": "DEMO-BANK-B",
+        "timestamp": "2026-12-01T06:00:00+00:00",
+        "kind": "transfer",
+        "subject": "SYN-BEN-MERCH-01",
+        "amount_minor": 89000
+      },
+      {
+        "id": "DEMO-EVAL-0009-1",
+        "institution": "DEMO-BANK-B",
+        "timestamp": "2026-12-01T06:01:00+00:00",
+        "kind": "transfer",
+        "subject": "SYN-BEN-MERCH-02",
+        "amount_minor": 45250
+      },
+      {
+        "id": "DEMO-EVAL-0009-2",
+        "institution": "DEMO-BANK-B",
+        "timestamp": "2026-12-01T06:02:00+00:00",
+        "kind": "transfer",
+        "subject": "SYN-BEN-MERCH-03",
+        "amount_minor": 12000
+      },
+      {
+        "id": "DEMO-EVAL-0009-3",
+        "institution": "DEMO-BANK-B",
+        "timestamp": "2026-12-01T06:03:00+00:00",
+        "kind": "normal",
+        "subject": "SYN-RECON-2009",
+        "amount_minor": 0
+      }
+    ]
+  },
+  {
+    "id": "EVAL-0010",
+    "name": "Balance inquiry and one small transfer",
+    "category": "legitimate",
+    "split": "dev",
+    "expected_rules": [],
+    "author": "Z.ai parallel agent \u2014 workstream Z02",
+    "created": "2026-12-02",
+    "rationale": "A single successful login with no failures, one balance check and one transfer to a beneficiary seen at a single institution. No threat definition is met.",
+    "events": [
+      {
+        "id": "DEMO-EVAL-0010-0",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-12-01T13:00:00+00:00",
+        "kind": "login_success",
+        "subject": "SYN-CUST-2010",
+        "amount_minor": 0
+      },
+      {
+        "id": "DEMO-EVAL-0010-1",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-12-01T13:02:00+00:00",
+        "kind": "normal",
+        "subject": "SYN-CUST-2010",
+        "amount_minor": 0
+      },
+      {
+        "id": "DEMO-EVAL-0010-2",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-12-01T13:04:00+00:00",
+        "kind": "transfer",
+        "subject": "SYN-BEN-TELCO",
+        "amount_minor": 5000
+      }
+    ]
+  },
+  {
+    "id": "EVAL-0011",
+    "name": "Credential-stuffing burst then success",
+    "category": "auth_anomaly",
+    "split": "dev",
+    "expected_rules": [
+      "AUTH_ANOMALY"
+    ],
+    "author": "Z.ai parallel agent \u2014 workstream Z02",
+    "created": "2026-12-02",
+    "rationale": "Three failed authentication attempts precede a successful login by four minutes, meeting the AUTH_ANOMALY definition: a success preceded, within the ten minutes ending at that success, by three or more failures for the same subject.",
+    "events": [
+      {
+        "id": "DEMO-EVAL-0011-0",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-11-30T02:00:00+00:00",
+        "kind": "login_failed",
+        "subject": "SYN-CUST-3011",
+        "amount_minor": 0
+      },
+      {
+        "id": "DEMO-EVAL-0011-1",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-11-30T02:01:00+00:00",
+        "kind": "login_failed",
+        "subject": "SYN-CUST-3011",
+        "amount_minor": 0
+      },
+      {
+        "id": "DEMO-EVAL-0011-2",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-11-30T02:02:00+00:00",
+        "kind": "login_failed",
+        "subject": "SYN-CUST-3011",
+        "amount_minor": 0
+      },
+      {
+        "id": "DEMO-EVAL-0011-3",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-11-30T02:04:00+00:00",
+        "kind": "login_success",
+        "subject": "SYN-CUST-3011",
+        "amount_minor": 0
+      }
+    ]
+  },
+  {
+    "id": "EVAL-0012",
+    "name": "Five failures before eventual success",
+    "category": "auth_anomaly",
+    "split": "dev",
+    "expected_rules": [
+      "AUTH_ANOMALY"
+    ],
+    "author": "Z.ai parallel agent \u2014 workstream Z02",
+    "created": "2026-12-02",
+    "rationale": "Five failures inside six minutes are all followed by a success six minutes after the first attempt. Every failure lies within the ten minutes ending at the success, so the threshold of three or more is comfortably exceeded.",
+    "events": [
+      {
+        "id": "DEMO-EVAL-0012-0",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-11-30T04:00:00+00:00",
+        "kind": "login_failed",
+        "subject": "SYN-CUST-3012",
+        "amount_minor": 0
+      },
+      {
+        "id": "DEMO-EVAL-0012-1",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-11-30T04:01:00+00:00",
+        "kind": "login_failed",
+        "subject": "SYN-CUST-3012",
+        "amount_minor": 0
+      },
+      {
+        "id": "DEMO-EVAL-0012-2",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-11-30T04:02:00+00:00",
+        "kind": "login_failed",
+        "subject": "SYN-CUST-3012",
+        "amount_minor": 0
+      },
+      {
+        "id": "DEMO-EVAL-0012-3",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-11-30T04:03:00+00:00",
+        "kind": "login_failed",
+        "subject": "SYN-CUST-3012",
+        "amount_minor": 0
+      },
+      {
+        "id": "DEMO-EVAL-0012-4",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-11-30T04:04:00+00:00",
+        "kind": "login_failed",
+        "subject": "SYN-CUST-3012",
+        "amount_minor": 0
+      },
+      {
+        "id": "DEMO-EVAL-0012-5",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-11-30T04:06:00+00:00",
+        "kind": "login_success",
+        "subject": "SYN-CUST-3012",
+        "amount_minor": 0
+      }
+    ]
+  },
+  {
+    "id": "EVAL-0013",
+    "name": "Two failures then success \u2014 below threshold",
+    "category": "auth_anomaly",
+    "split": "dev",
+    "expected_rules": [],
+    "author": "Z.ai parallel agent \u2014 workstream Z02",
+    "created": "2026-12-02",
+    "rationale": "Only two failures precede the success. The AUTH_ANOMALY definition requires three or more failures in the ten minutes ending at the success, so this is a mistyped-password pattern, not a threat.",
+    "events": [
+      {
+        "id": "DEMO-EVAL-0013-0",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-11-30T05:00:00+00:00",
+        "kind": "login_failed",
+        "subject": "SYN-CUST-3013",
+        "amount_minor": 0
+      },
+      {
+        "id": "DEMO-EVAL-0013-1",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-11-30T05:01:00+00:00",
+        "kind": "login_failed",
+        "subject": "SYN-CUST-3013",
+        "amount_minor": 0
+      },
+      {
+        "id": "DEMO-EVAL-0013-2",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-11-30T05:03:00+00:00",
+        "kind": "login_success",
+        "subject": "SYN-CUST-3013",
+        "amount_minor": 0
+      }
+    ]
+  },
+  {
+    "id": "EVAL-0014",
+    "name": "Single mistyped password then login",
+    "category": "auth_anomaly",
+    "split": "holdout",
+    "expected_rules": [],
+    "author": "Z.ai parallel agent \u2014 workstream Z02",
+    "created": "2026-12-02",
+    "rationale": "A single fat-fingered attempt precedes the success. One failure is well below the three-or-more threshold of the AUTH_ANOMALY definition.",
+    "events": [
+      {
+        "id": "DEMO-EVAL-0014-0",
+        "institution": "DEMO-BANK-B",
+        "timestamp": "2026-11-30T06:00:00+00:00",
+        "kind": "login_failed",
+        "subject": "SYN-CUST-3014",
+        "amount_minor": 0
+      },
+      {
+        "id": "DEMO-EVAL-0014-1",
+        "institution": "DEMO-BANK-B",
+        "timestamp": "2026-11-30T06:03:00+00:00",
+        "kind": "login_success",
+        "subject": "SYN-CUST-3014",
+        "amount_minor": 0
+      }
+    ]
+  },
+  {
+    "id": "EVAL-0015",
+    "name": "Sustained failures with two qualifying successes",
+    "category": "auth_anomaly",
+    "split": "dev",
+    "expected_rules": [
+      "AUTH_ANOMALY"
+    ],
+    "author": "Z.ai parallel agent \u2014 workstream Z02",
+    "created": "2026-12-02",
+    "rationale": "The first success is preceded by three failures within three minutes. After a further failure the second success is still preceded by four failures inside its ten-minute window, so the AUTH_ANOMALY definition is met at both successes.",
+    "events": [
+      {
+        "id": "DEMO-EVAL-0015-0",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-11-30T08:00:00+00:00",
+        "kind": "login_failed",
+        "subject": "SYN-CUST-3015",
+        "amount_minor": 0
+      },
+      {
+        "id": "DEMO-EVAL-0015-1",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-11-30T08:01:00+00:00",
+        "kind": "login_failed",
+        "subject": "SYN-CUST-3015",
+        "amount_minor": 0
+      },
+      {
+        "id": "DEMO-EVAL-0015-2",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-11-30T08:02:00+00:00",
+        "kind": "login_failed",
+        "subject": "SYN-CUST-3015",
+        "amount_minor": 0
+      },
+      {
+        "id": "DEMO-EVAL-0015-3",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-11-30T08:03:00+00:00",
+        "kind": "login_success",
+        "subject": "SYN-CUST-3015",
+        "amount_minor": 0
+      },
+      {
+        "id": "DEMO-EVAL-0015-4",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-11-30T08:05:00+00:00",
+        "kind": "login_failed",
+        "subject": "SYN-CUST-3015",
+        "amount_minor": 0
+      },
+      {
+        "id": "DEMO-EVAL-0015-5",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-11-30T08:06:00+00:00",
+        "kind": "login_success",
+        "subject": "SYN-CUST-3015",
+        "amount_minor": 0
+      }
+    ],
+    "notes": "Verifies that multiple qualifying successes for one subject are each alertable per the detection semantics."
+  },
+  {
+    "id": "EVAL-0016",
+    "name": "Failures spread across different subjects",
+    "category": "auth_anomaly",
+    "split": "dev",
+    "expected_rules": [],
+    "author": "Z.ai parallel agent \u2014 workstream Z02",
+    "created": "2026-12-02",
+    "rationale": "Three failures occur in the window but for three different subjects. The AUTH_ANOMALY definition counts failures for the same subject, so the successful subject saw only one failure and no threat is met.",
+    "events": [
+      {
+        "id": "DEMO-EVAL-0016-0",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-11-30T09:00:00+00:00",
+        "kind": "login_failed",
+        "subject": "SYN-CUST-3016A",
+        "amount_minor": 0
+      },
+      {
+        "id": "DEMO-EVAL-0016-1",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-11-30T09:01:00+00:00",
+        "kind": "login_failed",
+        "subject": "SYN-CUST-3016B",
+        "amount_minor": 0
+      },
+      {
+        "id": "DEMO-EVAL-0016-2",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-11-30T09:02:00+00:00",
+        "kind": "login_failed",
+        "subject": "SYN-CUST-3016C",
+        "amount_minor": 0
+      },
+      {
+        "id": "DEMO-EVAL-0016-3",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-11-30T09:04:00+00:00",
+        "kind": "login_success",
+        "subject": "SYN-CUST-3016A",
+        "amount_minor": 0
+      }
+    ],
+    "notes": "No cross-subject aggregation: each subject is evaluated on its own timeline."
+  },
+  {
+    "id": "EVAL-0017",
+    "name": "Success precedes the failure burst",
+    "category": "auth_anomaly",
+    "split": "holdout",
+    "expected_rules": [],
+    "author": "Z.ai parallel agent \u2014 workstream Z02",
+    "created": "2026-12-02",
+    "rationale": "The only success happens before the failures. The definition requires the success to be preceded by the failures, so an after-the-fact failure burst does not meet the threat definition.",
+    "events": [
+      {
+        "id": "DEMO-EVAL-0017-0",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-11-30T11:00:00+00:00",
+        "kind": "login_success",
+        "subject": "SYN-CUST-3017",
+        "amount_minor": 0
+      },
+      {
+        "id": "DEMO-EVAL-0017-1",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-11-30T11:02:00+00:00",
+        "kind": "login_failed",
+        "subject": "SYN-CUST-3017",
+        "amount_minor": 0
+      },
+      {
+        "id": "DEMO-EVAL-0017-2",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-11-30T11:03:00+00:00",
+        "kind": "login_failed",
+        "subject": "SYN-CUST-3017",
+        "amount_minor": 0
+      },
+      {
+        "id": "DEMO-EVAL-0017-3",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-11-30T11:04:00+00:00",
+        "kind": "login_failed",
+        "subject": "SYN-CUST-3017",
+        "amount_minor": 0
+      }
+    ]
+  },
+  {
+    "id": "EVAL-0018",
+    "name": "Failures across three portals then success",
+    "category": "auth_anomaly",
+    "split": "dev",
+    "expected_rules": [
+      "AUTH_ANOMALY"
+    ],
+    "author": "Z.ai parallel agent \u2014 workstream Z02",
+    "created": "2026-12-02",
+    "rationale": "The same subject fails authentication at three different institutions and then succeeds within five minutes of the first failure. All three failures precede the success inside the ten-minute window, meeting the AUTH_ANOMALY definition.",
+    "events": [
+      {
+        "id": "DEMO-EVAL-0018-0",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-11-30T15:00:00+00:00",
+        "kind": "login_failed",
+        "subject": "SYN-CUST-3018",
+        "amount_minor": 0
+      },
+      {
+        "id": "DEMO-EVAL-0018-1",
+        "institution": "DEMO-BANK-B",
+        "timestamp": "2026-11-30T15:01:00+00:00",
+        "kind": "login_failed",
+        "subject": "SYN-CUST-3018",
+        "amount_minor": 0
+      },
+      {
+        "id": "DEMO-EVAL-0018-2",
+        "institution": "DEMO-MOMO",
+        "timestamp": "2026-11-30T15:02:00+00:00",
+        "kind": "login_failed",
+        "subject": "SYN-CUST-3018",
+        "amount_minor": 0
+      },
+      {
+        "id": "DEMO-EVAL-0018-3",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-11-30T15:05:00+00:00",
+        "kind": "login_success",
+        "subject": "SYN-CUST-3018",
+        "amount_minor": 0
+      }
+    ],
+    "notes": "Institution diversity of the failures is irrelevant to the definition \u2014 the subject timeline is what counts."
+  },
+  {
+    "id": "EVAL-0019",
+    "name": "Single reconciliation mismatch",
+    "category": "ledger",
+    "split": "dev",
+    "expected_rules": [
+      "LEDGER_INTEGRITY"
+    ],
+    "author": "Z.ai parallel agent \u2014 workstream Z02",
+    "created": "2026-12-02",
+    "rationale": "One reconciliation discrepancy is reported. The LEDGER_INTEGRITY definition requires every reported ledger mismatch to be flagged, so the detection pattern is present.",
+    "events": [
+      {
+        "id": "DEMO-EVAL-0019-0",
+        "institution": "DEMO-BANK-B",
+        "timestamp": "2026-11-30T23:00:00+00:00",
+        "kind": "ledger_mismatch",
+        "subject": "SYN-RECON-4019",
+        "amount_minor": 0
+      }
+    ]
+  },
+  {
+    "id": "EVAL-0020",
+    "name": "Three mismatches in one overnight batch",
+    "category": "ledger",
+    "split": "dev",
+    "expected_rules": [
+      "LEDGER_INTEGRITY"
+    ],
+    "author": "Z.ai parallel agent \u2014 workstream Z02",
+    "created": "2026-12-02",
+    "rationale": "Three separate reconciliation discrepancies are reported for the same reconciliation subject. Each mismatch must be flagged under the LEDGER_INTEGRITY definition.",
+    "events": [
+      {
+        "id": "DEMO-EVAL-0020-0",
+        "institution": "DEMO-BANK-B",
+        "timestamp": "2026-12-01T01:00:00+00:00",
+        "kind": "ledger_mismatch",
+        "subject": "SYN-RECON-4020",
+        "amount_minor": 0
+      },
+      {
+        "id": "DEMO-EVAL-0020-1",
+        "institution": "DEMO-BANK-B",
+        "timestamp": "2026-12-01T01:10:00+00:00",
+        "kind": "ledger_mismatch",
+        "subject": "SYN-RECON-4020",
+        "amount_minor": 0
+      },
+      {
+        "id": "DEMO-EVAL-0020-2",
+        "institution": "DEMO-BANK-B",
+        "timestamp": "2026-12-01T01:25:00+00:00",
+        "kind": "ledger_mismatch",
+        "subject": "SYN-RECON-4020",
+        "amount_minor": 0
+      }
+    ]
+  },
+  {
+    "id": "EVAL-0021",
+    "name": "Same reconciliation subject mismatched at two banks",
+    "category": "ledger",
+    "split": "holdout",
+    "expected_rules": [
+      "LEDGER_INTEGRITY"
+    ],
+    "author": "Z.ai parallel agent \u2014 workstream Z02",
+    "created": "2026-12-02",
+    "rationale": "Two mismatches for one reconciliation subject, one per institution. Both are reported discrepancies that the LEDGER_INTEGRITY definition requires to be flagged.",
+    "events": [
+      {
+        "id": "DEMO-EVAL-0021-0",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-11-29T22:00:00+00:00",
+        "kind": "ledger_mismatch",
+        "subject": "SYN-RECON-4021",
+        "amount_minor": 0
+      },
+      {
+        "id": "DEMO-EVAL-0021-1",
+        "institution": "DEMO-BANK-B",
+        "timestamp": "2026-11-29T22:03:00+00:00",
+        "kind": "ledger_mismatch",
+        "subject": "SYN-RECON-4021",
+        "amount_minor": 0
+      }
+    ]
+  },
+  {
+    "id": "EVAL-0022",
+    "name": "Mismatch buried in ordinary traffic",
+    "category": "ledger",
+    "split": "dev",
+    "expected_rules": [
+      "LEDGER_INTEGRITY"
+    ],
+    "author": "Z.ai parallel agent \u2014 workstream Z02",
+    "created": "2026-12-02",
+    "rationale": "Ordinary traffic surrounds a single reported reconciliation discrepancy. Only the ledger definition is met: the login has no preceding failures and the single transfer has no cross-institution movement.",
+    "events": [
+      {
+        "id": "DEMO-EVAL-0022-0",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-11-29T12:00:00+00:00",
+        "kind": "normal",
+        "subject": "SYN-ACC-4022",
+        "amount_minor": 0
+      },
+      {
+        "id": "DEMO-EVAL-0022-1",
+        "institution": "DEMO-BANK-B",
+        "timestamp": "2026-11-29T12:01:00+00:00",
+        "kind": "ledger_mismatch",
+        "subject": "SYN-RECON-4022",
+        "amount_minor": 0
+      },
+      {
+        "id": "DEMO-EVAL-0022-2",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-11-29T12:02:00+00:00",
+        "kind": "login_success",
+        "subject": "SYN-ACC-4022",
+        "amount_minor": 0
+      },
+      {
+        "id": "DEMO-EVAL-0022-3",
+        "institution": "DEMO-MOMO",
+        "timestamp": "2026-11-29T12:04:00+00:00",
+        "kind": "transfer",
+        "subject": "SYN-BEN-4022",
+        "amount_minor": 7500
+      }
+    ]
+  },
+  {
+    "id": "EVAL-0023",
+    "name": "Mismatch alongside a sub-threshold login pattern",
+    "category": "ledger",
+    "split": "holdout",
+    "expected_rules": [
+      "LEDGER_INTEGRITY"
+    ],
+    "author": "Z.ai parallel agent \u2014 workstream Z02",
+    "created": "2026-12-02",
+    "rationale": "A two-failure login pattern stays below the AUTH_ANOMALY threshold of three, while one reported ledger mismatch must be flagged under the LEDGER_INTEGRITY definition. Only the ledger threat is present.",
+    "events": [
+      {
+        "id": "DEMO-EVAL-0023-0",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-11-29T16:00:00+00:00",
+        "kind": "login_failed",
+        "subject": "SYN-CUST-4023",
+        "amount_minor": 0
+      },
+      {
+        "id": "DEMO-EVAL-0023-1",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-11-29T16:01:00+00:00",
+        "kind": "login_failed",
+        "subject": "SYN-CUST-4023",
+        "amount_minor": 0
+      },
+      {
+        "id": "DEMO-EVAL-0023-2",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-11-29T16:02:00+00:00",
+        "kind": "login_success",
+        "subject": "SYN-CUST-4023",
+        "amount_minor": 0
+      },
+      {
+        "id": "DEMO-EVAL-0023-3",
+        "institution": "DEMO-BANK-B",
+        "timestamp": "2026-11-29T16:05:00+00:00",
+        "kind": "ledger_mismatch",
+        "subject": "SYN-RECON-4023",
+        "amount_minor": 0
+      }
+    ]
+  },
+  {
+    "id": "EVAL-0024",
+    "name": "Rapid bank-to-momo movement",
+    "category": "cross_institution",
+    "split": "dev",
+    "expected_rules": [
+      "CROSS_INSTITUTION"
+    ],
+    "author": "Z.ai parallel agent \u2014 workstream Z02",
+    "created": "2026-12-02",
+    "rationale": "The same beneficiary identifier receives transfers at two distinct institutions three minutes apart. This meets the cross-institution definition exactly: one beneficiary at two or more institutions inside a ten-minute window.",
+    "events": [
+      {
+        "id": "DEMO-EVAL-0024-0",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-11-28T14:00:00+00:00",
+        "kind": "transfer",
+        "subject": "SYN-BEN-5024",
+        "amount_minor": 250000
+      },
+      {
+        "id": "DEMO-EVAL-0024-1",
+        "institution": "DEMO-MOMO",
+        "timestamp": "2026-11-28T14:03:00+00:00",
+        "kind": "transfer",
+        "subject": "SYN-BEN-5024",
+        "amount_minor": 245000
+      }
+    ]
+  },
+  {
+    "id": "EVAL-0025",
+    "name": "Three-institution relay",
+    "category": "cross_institution",
+    "split": "holdout",
+    "expected_rules": [
+      "CROSS_INSTITUTION"
+    ],
+    "author": "Z.ai parallel agent \u2014 workstream Z02",
+    "created": "2026-12-02",
+    "rationale": "One beneficiary identifier is transferred through three institutions within five minutes. The definition is met at the second transfer already, and remains met at the third.",
+    "events": [
+      {
+        "id": "DEMO-EVAL-0025-0",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-11-28T15:00:00+00:00",
+        "kind": "transfer",
+        "subject": "SYN-BEN-5025",
+        "amount_minor": 500000
+      },
+      {
+        "id": "DEMO-EVAL-0025-1",
+        "institution": "DEMO-BANK-B",
+        "timestamp": "2026-11-28T15:02:00+00:00",
+        "kind": "transfer",
+        "subject": "SYN-BEN-5025",
+        "amount_minor": 480000
+      },
+      {
+        "id": "DEMO-EVAL-0025-2",
+        "institution": "DEMO-MOMO",
+        "timestamp": "2026-11-28T15:05:00+00:00",
+        "kind": "transfer",
+        "subject": "SYN-BEN-5025",
+        "amount_minor": 470000
+      }
+    ]
+  },
+  {
+    "id": "EVAL-0026",
+    "name": "Split payment across two banks",
+    "category": "cross_institution",
+    "split": "dev",
+    "expected_rules": [
+      "CROSS_INSTITUTION"
+    ],
+    "author": "Z.ai parallel agent \u2014 workstream Z02",
+    "created": "2026-12-02",
+    "rationale": "Two transfers of identical size to the same beneficiary at two distinct banks within one minute. The cross-institution definition is met.",
+    "events": [
+      {
+        "id": "DEMO-EVAL-0026-0",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-11-28T16:00:00+00:00",
+        "kind": "transfer",
+        "subject": "SYN-BEN-5026",
+        "amount_minor": 120000
+      },
+      {
+        "id": "DEMO-EVAL-0026-1",
+        "institution": "DEMO-BANK-B",
+        "timestamp": "2026-11-28T16:01:00+00:00",
+        "kind": "transfer",
+        "subject": "SYN-BEN-5026",
+        "amount_minor": 120000
+      }
+    ]
+  },
+  {
+    "id": "EVAL-0027",
+    "name": "Deposit then immediate cash-out",
+    "category": "cross_institution",
+    "split": "dev",
+    "expected_rules": [
+      "CROSS_INSTITUTION"
+    ],
+    "author": "Z.ai parallel agent \u2014 workstream Z02",
+    "created": "2026-12-02",
+    "rationale": "A beneficiary receives funds at a bank and almost the full amount leaves via mobile money two minutes later. The same identifier at two institutions inside the window meets the cross-institution definition.",
+    "events": [
+      {
+        "id": "DEMO-EVAL-0027-0",
+        "institution": "DEMO-BANK-B",
+        "timestamp": "2026-11-28T17:00:00+00:00",
+        "kind": "transfer",
+        "subject": "SYN-BEN-5027",
+        "amount_minor": 90000
+      },
+      {
+        "id": "DEMO-EVAL-0027-1",
+        "institution": "DEMO-MOMO",
+        "timestamp": "2026-11-28T17:02:00+00:00",
+        "kind": "transfer",
+        "subject": "SYN-BEN-5027",
+        "amount_minor": 88000
+      }
+    ]
+  },
+  {
+    "id": "EVAL-0028",
+    "name": "Mule account fed by two banks then forwarding",
+    "category": "cross_institution",
+    "split": "holdout",
+    "expected_rules": [
+      "CROSS_INSTITUTION"
+    ],
+    "author": "Z.ai parallel agent \u2014 workstream Z02",
+    "created": "2026-12-02",
+    "rationale": "One beneficiary identifier receives transfers from two banks within two minutes and then forwards nearly the combined total onward. Two distinct institutions inside the window meet the cross-institution definition.",
+    "events": [
+      {
+        "id": "DEMO-EVAL-0028-0",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-11-28T18:00:00+00:00",
+        "kind": "transfer",
+        "subject": "SYN-BEN-5028",
+        "amount_minor": 150000
+      },
+      {
+        "id": "DEMO-EVAL-0028-1",
+        "institution": "DEMO-BANK-B",
+        "timestamp": "2026-11-28T18:02:00+00:00",
+        "kind": "transfer",
+        "subject": "SYN-BEN-5028",
+        "amount_minor": 150000
+      },
+      {
+        "id": "DEMO-EVAL-0028-2",
+        "institution": "DEMO-MOMO",
+        "timestamp": "2026-11-28T18:06:00+00:00",
+        "kind": "transfer",
+        "subject": "SYN-BEN-5028",
+        "amount_minor": 295000
+      }
+    ]
+  },
+  {
+    "id": "EVAL-0029",
+    "name": "Salary received then auto-swept to savings",
+    "category": "ambiguous_beneficiary",
+    "split": "dev",
+    "expected_rules": [],
+    "author": "Z.ai parallel agent \u2014 workstream Z02",
+    "created": "2026-12-02",
+    "rationale": "The same beneficiary identifier (a payroll clearing account) receives the net salary at a bank and an automated sweep moves it to a MoMo savings wallet three minutes later; amounts and timing match a documented recurring monthly sweep. Under the labeling standard this benign, author-declared context is NOT the cross-institution threat pattern, so the label is empty and any alert on it is an honest false positive.",
+    "events": [
+      {
+        "id": "DEMO-EVAL-0029-0",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-11-30T09:00:00+00:00",
+        "kind": "transfer",
+        "subject": "SYN-BEN-SALARY-6029",
+        "amount_minor": 500000
+      },
+      {
+        "id": "DEMO-EVAL-0029-1",
+        "institution": "DEMO-MOMO",
+        "timestamp": "2026-11-30T09:03:00+00:00",
+        "kind": "transfer",
+        "subject": "SYN-BEN-SALARY-6029",
+        "amount_minor": 480000
+      }
+    ],
+    "notes": "Deliberate false-positive source: no rule can observe intent from event content alone."
+  },
+  {
+    "id": "EVAL-0030",
+    "name": "Utility autopay from two joint accounts",
+    "category": "ambiguous_beneficiary",
+    "split": "holdout",
+    "expected_rules": [],
+    "author": "Z.ai parallel agent \u2014 workstream Z02",
+    "created": "2026-12-02",
+    "rationale": "The same utility beneficiary is paid identical GHS 125 bills from two joint accounts of one household within five minutes \u2014 a documented recurring billing pattern with consistent amounts. The labeling standard treats this benign intent as not the detection pattern, so the label is empty; an alert here is an honest false positive.",
+    "events": [
+      {
+        "id": "DEMO-EVAL-0030-0",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-11-30T10:00:00+00:00",
+        "kind": "transfer",
+        "subject": "SYN-BEN-UTILITY-6030",
+        "amount_minor": 12500
+      },
+      {
+        "id": "DEMO-EVAL-0030-1",
+        "institution": "DEMO-BANK-B",
+        "timestamp": "2026-11-30T10:05:00+00:00",
+        "kind": "transfer",
+        "subject": "SYN-BEN-UTILITY-6030",
+        "amount_minor": 12500
+      }
+    ],
+    "notes": "Deliberate false-positive source."
+  },
+  {
+    "id": "EVAL-0031",
+    "name": "Tuition split by two guardians",
+    "category": "ambiguous_beneficiary",
+    "split": "dev",
+    "expected_rules": [],
+    "author": "Z.ai parallel agent \u2014 workstream Z02",
+    "created": "2026-12-02",
+    "rationale": "Two guardians each pay exactly half of a term's tuition to the same school beneficiary within six minutes on the published due date. Author-declared benign context means the label is empty; the cross-institution alert that fires is an honest false positive.",
+    "events": [
+      {
+        "id": "DEMO-EVAL-0031-0",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-11-30T11:00:00+00:00",
+        "kind": "transfer",
+        "subject": "SYN-BEN-SCHOOL-6031",
+        "amount_minor": 200000
+      },
+      {
+        "id": "DEMO-EVAL-0031-1",
+        "institution": "DEMO-MOMO",
+        "timestamp": "2026-11-30T11:06:00+00:00",
+        "kind": "transfer",
+        "subject": "SYN-BEN-SCHOOL-6031",
+        "amount_minor": 200000
+      }
+    ],
+    "notes": "Deliberate false-positive source."
+  },
+  {
+    "id": "EVAL-0032",
+    "name": "Shared beneficiary within one institution",
+    "category": "ambiguous_beneficiary",
+    "split": "dev",
+    "expected_rules": [],
+    "author": "Z.ai parallel agent \u2014 workstream Z02",
+    "created": "2026-12-02",
+    "rationale": "The same landlord beneficiary receives rent and a deposit at the same bank within five minutes. Even setting intent aside, one institution cannot satisfy the two-distinct-institutions requirement, so no detection pattern is present and nothing should fire.",
+    "events": [
+      {
+        "id": "DEMO-EVAL-0032-0",
+        "institution": "DEMO-BANK-B",
+        "timestamp": "2026-11-30T12:00:00+00:00",
+        "kind": "transfer",
+        "subject": "SYN-BEN-LANDLORD-6032",
+        "amount_minor": 350000
+      },
+      {
+        "id": "DEMO-EVAL-0032-1",
+        "institution": "DEMO-BANK-B",
+        "timestamp": "2026-11-30T12:05:00+00:00",
+        "kind": "transfer",
+        "subject": "SYN-BEN-LANDLORD-6032",
+        "amount_minor": 350000
+      }
+    ]
+  },
+  {
+    "id": "EVAL-0033",
+    "name": "Distinct beneficiaries across institutions",
+    "category": "ambiguous_beneficiary",
+    "split": "holdout",
+    "expected_rules": [],
+    "author": "Z.ai parallel agent \u2014 workstream Z02",
+    "created": "2026-12-02",
+    "rationale": "Two transfers at different institutions go to two entirely different beneficiary identifiers (a pharmacy and a market trader). The cross-institution definition keys on one identifier at multiple institutions, which never occurs, so nothing should fire.",
+    "events": [
+      {
+        "id": "DEMO-EVAL-0033-0",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-11-30T13:00:00+00:00",
+        "kind": "transfer",
+        "subject": "SYN-BEN-PHARM-6033",
+        "amount_minor": 4500
+      },
+      {
+        "id": "DEMO-EVAL-0033-1",
+        "institution": "DEMO-MOMO",
+        "timestamp": "2026-11-30T13:02:00+00:00",
+        "kind": "transfer",
+        "subject": "SYN-BEN-MARKET-6033",
+        "amount_minor": 3200
+      }
+    ]
+  },
+  {
+    "id": "EVAL-0034",
+    "name": "Insurance premium split across channels",
+    "category": "ambiguous_beneficiary",
+    "split": "dev",
+    "expected_rules": [],
+    "author": "Z.ai parallel agent \u2014 workstream Z02",
+    "created": "2026-12-02",
+    "rationale": "A policyholder pays the same insurer half by bank transfer and half by MoMo on payday, a documented recurring split-channel pattern with identical amounts. The labeling standard declares this benign context not a detection pattern, so the label is empty and the alert is an honest false positive.",
+    "events": [
+      {
+        "id": "DEMO-EVAL-0034-0",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-11-30T14:00:00+00:00",
+        "kind": "transfer",
+        "subject": "SYN-BEN-INSURE-6034",
+        "amount_minor": 24000
+      },
+      {
+        "id": "DEMO-EVAL-0034-1",
+        "institution": "DEMO-MOMO",
+        "timestamp": "2026-11-30T14:04:00+00:00",
+        "kind": "transfer",
+        "subject": "SYN-BEN-INSURE-6034",
+        "amount_minor": 24000
+      }
+    ],
+    "notes": "Deliberate false-positive source."
+  },
+  {
+    "id": "EVAL-0035",
+    "name": "Duplicated brute-force burst replayed identically",
+    "category": "duplicate_event",
+    "split": "dev",
+    "expected_rules": [
+      "AUTH_ANOMALY"
+    ],
+    "author": "Z.ai parallel agent \u2014 workstream Z02",
+    "created": "2026-12-02",
+    "rationale": "A genuine three-failures-then-success threat is supplied, then the whole stream is delivered again with byte-identical content and identifiers. Identical-content duplicates are deduplicated, so the threat is still detected exactly once \u2014 duplicate replay must not change the outcome.",
+    "events": [
+      {
+        "id": "DEMO-EVAL-0035-0",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-11-27T03:00:00+00:00",
+        "kind": "login_failed",
+        "subject": "SYN-CUST-7035",
+        "amount_minor": 0
+      },
+      {
+        "id": "DEMO-EVAL-0035-1",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-11-27T03:01:00+00:00",
+        "kind": "login_failed",
+        "subject": "SYN-CUST-7035",
+        "amount_minor": 0
+      },
+      {
+        "id": "DEMO-EVAL-0035-2",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-11-27T03:02:00+00:00",
+        "kind": "login_failed",
+        "subject": "SYN-CUST-7035",
+        "amount_minor": 0
+      },
+      {
+        "id": "DEMO-EVAL-0035-3",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-11-27T03:04:00+00:00",
+        "kind": "login_success",
+        "subject": "SYN-CUST-7035",
+        "amount_minor": 0
+      },
+      {
+        "id": "DEMO-EVAL-0035-0",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-11-27T03:00:00+00:00",
+        "kind": "login_failed",
+        "subject": "SYN-CUST-7035",
+        "amount_minor": 0
+      },
+      {
+        "id": "DEMO-EVAL-0035-1",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-11-27T03:01:00+00:00",
+        "kind": "login_failed",
+        "subject": "SYN-CUST-7035",
+        "amount_minor": 0
+      },
+      {
+        "id": "DEMO-EVAL-0035-2",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-11-27T03:02:00+00:00",
+        "kind": "login_failed",
+        "subject": "SYN-CUST-7035",
+        "amount_minor": 0
+      },
+      {
+        "id": "DEMO-EVAL-0035-3",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-11-27T03:04:00+00:00",
+        "kind": "login_success",
+        "subject": "SYN-CUST-7035",
+        "amount_minor": 0
+      }
+    ],
+    "notes": "Rows 4-7 repeat rows 0-3 verbatim (same ids and content), exercising silent deduplication."
+  },
+  {
+    "id": "EVAL-0036",
+    "name": "Duplicated cross-institution transfer pair",
+    "category": "duplicate_event",
+    "split": "holdout",
+    "expected_rules": [
+      "CROSS_INSTITUTION"
+    ],
+    "author": "Z.ai parallel agent \u2014 workstream Z02",
+    "created": "2026-12-02",
+    "rationale": "Both transfers of a genuine cross-institution pattern are supplied twice with identical content. Deduplication collapses the replay, so exactly one cross-institution alert is re-derived \u2014 duplicate delivery must not double-alert.",
+    "events": [
+      {
+        "id": "DEMO-EVAL-0036-0",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-11-27T04:00:00+00:00",
+        "kind": "transfer",
+        "subject": "SYN-BEN-7036",
+        "amount_minor": 80000
+      },
+      {
+        "id": "DEMO-EVAL-0036-1",
+        "institution": "DEMO-MOMO",
+        "timestamp": "2026-11-27T04:02:00+00:00",
+        "kind": "transfer",
+        "subject": "SYN-BEN-7036",
+        "amount_minor": 79000
+      },
+      {
+        "id": "DEMO-EVAL-0036-0",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-11-27T04:00:00+00:00",
+        "kind": "transfer",
+        "subject": "SYN-BEN-7036",
+        "amount_minor": 80000
+      },
+      {
+        "id": "DEMO-EVAL-0036-1",
+        "institution": "DEMO-MOMO",
+        "timestamp": "2026-11-27T04:02:00+00:00",
+        "kind": "transfer",
+        "subject": "SYN-BEN-7036",
+        "amount_minor": 79000
+      }
+    ],
+    "notes": "Rows 2-3 repeat rows 0-1 verbatim."
+  },
+  {
+    "id": "EVAL-0037",
+    "name": "Ledger mismatch delivered three times",
+    "category": "duplicate_event",
+    "split": "dev",
+    "expected_rules": [
+      "LEDGER_INTEGRITY"
+    ],
+    "author": "Z.ai parallel agent \u2014 workstream Z02",
+    "created": "2026-12-02",
+    "rationale": "The identical reconciliation mismatch record is delivered three times. Identical-content duplicates are silently deduplicated, so a single flag is correct and the duplicate rows must not create additional alerts.",
+    "events": [
+      {
+        "id": "DEMO-EVAL-0037-0",
+        "institution": "DEMO-BANK-B",
+        "timestamp": "2026-11-27T05:00:00+00:00",
+        "kind": "ledger_mismatch",
+        "subject": "SYN-RECON-7037",
+        "amount_minor": 0
+      },
+      {
+        "id": "DEMO-EVAL-0037-0",
+        "institution": "DEMO-BANK-B",
+        "timestamp": "2026-11-27T05:00:00+00:00",
+        "kind": "ledger_mismatch",
+        "subject": "SYN-RECON-7037",
+        "amount_minor": 0
+      },
+      {
+        "id": "DEMO-EVAL-0037-0",
+        "institution": "DEMO-BANK-B",
+        "timestamp": "2026-11-27T05:00:00+00:00",
+        "kind": "ledger_mismatch",
+        "subject": "SYN-RECON-7037",
+        "amount_minor": 0
+      }
+    ],
+    "notes": "Rows 1-2 repeat row 0 verbatim."
+  },
+  {
+    "id": "EVAL-0038",
+    "name": "Duplicates mixed into a composite attack",
+    "category": "duplicate_event",
+    "split": "holdout",
+    "expected_rules": [
+      "AUTH_ANOMALY",
+      "CROSS_INSTITUTION"
+    ],
+    "author": "Z.ai parallel agent \u2014 workstream Z02",
+    "created": "2026-12-02",
+    "rationale": "A brute-force login and a cross-institution transfer both occur, and one row of each pattern is additionally replayed verbatim. Both threats are genuinely present and both must be detected once; the duplicate rows must not alter counts or outcomes.",
+    "events": [
+      {
+        "id": "DEMO-EVAL-0038-0",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-11-27T06:00:00+00:00",
+        "kind": "login_failed",
+        "subject": "SYN-CUST-7038",
+        "amount_minor": 0
+      },
+      {
+        "id": "DEMO-EVAL-0038-1",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-11-27T06:01:00+00:00",
+        "kind": "login_failed",
+        "subject": "SYN-CUST-7038",
+        "amount_minor": 0
+      },
+      {
+        "id": "DEMO-EVAL-0038-2",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-11-27T06:02:00+00:00",
+        "kind": "login_failed",
+        "subject": "SYN-CUST-7038",
+        "amount_minor": 0
+      },
+      {
+        "id": "DEMO-EVAL-0038-3",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-11-27T06:03:00+00:00",
+        "kind": "login_success",
+        "subject": "SYN-CUST-7038",
+        "amount_minor": 0
+      },
+      {
+        "id": "DEMO-EVAL-0038-4",
+        "institution": "DEMO-MOMO",
+        "timestamp": "2026-11-27T06:04:00+00:00",
+        "kind": "transfer",
+        "subject": "SYN-BEN-7038",
+        "amount_minor": 60000
+      },
+      {
+        "id": "DEMO-EVAL-0038-5",
+        "institution": "DEMO-BANK-B",
+        "timestamp": "2026-11-27T06:05:00+00:00",
+        "kind": "transfer",
+        "subject": "SYN-BEN-7038",
+        "amount_minor": 59000
+      },
+      {
+        "id": "DEMO-EVAL-0038-0",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-11-27T06:00:00+00:00",
+        "kind": "login_failed",
+        "subject": "SYN-CUST-7038",
+        "amount_minor": 0
+      },
+      {
+        "id": "DEMO-EVAL-0038-4",
+        "institution": "DEMO-MOMO",
+        "timestamp": "2026-11-27T06:04:00+00:00",
+        "kind": "transfer",
+        "subject": "SYN-BEN-7038",
+        "amount_minor": 60000
+      }
+    ],
+    "notes": "Rows 6-7 repeat rows 0 and 4 verbatim."
+  },
+  {
+    "id": "EVAL-0039",
+    "name": "Duplicated success anchor in a qualifying burst",
+    "category": "duplicate_event",
+    "split": "dev",
+    "expected_rules": [
+      "AUTH_ANOMALY"
+    ],
+    "author": "Z.ai parallel agent \u2014 workstream Z02",
+    "created": "2026-12-02",
+    "rationale": "The successful login that anchors the three-failure burst is delivered twice with the same identifier and content. Deduplication leaves a single success, so the alert is derived once rather than twice.",
+    "events": [
+      {
+        "id": "DEMO-EVAL-0039-0",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-11-27T07:00:00+00:00",
+        "kind": "login_failed",
+        "subject": "SYN-CUST-7039",
+        "amount_minor": 0
+      },
+      {
+        "id": "DEMO-EVAL-0039-1",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-11-27T07:01:00+00:00",
+        "kind": "login_failed",
+        "subject": "SYN-CUST-7039",
+        "amount_minor": 0
+      },
+      {
+        "id": "DEMO-EVAL-0039-2",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-11-27T07:02:00+00:00",
+        "kind": "login_failed",
+        "subject": "SYN-CUST-7039",
+        "amount_minor": 0
+      },
+      {
+        "id": "DEMO-EVAL-0039-3",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-11-27T07:03:00+00:00",
+        "kind": "login_success",
+        "subject": "SYN-CUST-7039",
+        "amount_minor": 0
+      },
+      {
+        "id": "DEMO-EVAL-0039-3",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-11-27T07:03:00+00:00",
+        "kind": "login_success",
+        "subject": "SYN-CUST-7039",
+        "amount_minor": 0
+      }
+    ],
+    "notes": "Row 4 repeats row 3 verbatim; a differing id would instead create two distinct successes."
+  },
+  {
+    "id": "EVAL-0040",
+    "name": "Brute-force burst arrives in reverse order",
+    "category": "delayed_out_of_order",
+    "split": "dev",
+    "expected_rules": [
+      "AUTH_ANOMALY"
+    ],
+    "author": "Z.ai parallel agent \u2014 workstream Z02",
+    "created": "2026-12-02",
+    "rationale": "The events of a genuine three-failures-then-success threat are supplied newest-first. Detection operates on the canonical timeline after sorting, so the AUTH_ANOMALY definition is met regardless of arrival order.",
+    "events": [
+      {
+        "id": "DEMO-EVAL-0040-0",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-11-26T01:04:00+00:00",
+        "kind": "login_success",
+        "subject": "SYN-CUST-8040",
+        "amount_minor": 0
+      },
+      {
+        "id": "DEMO-EVAL-0040-1",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-11-26T01:02:00+00:00",
+        "kind": "login_failed",
+        "subject": "SYN-CUST-8040",
+        "amount_minor": 0
+      },
+      {
+        "id": "DEMO-EVAL-0040-2",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-11-26T01:01:00+00:00",
+        "kind": "login_failed",
+        "subject": "SYN-CUST-8040",
+        "amount_minor": 0
+      },
+      {
+        "id": "DEMO-EVAL-0040-3",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-11-26T01:00:00+00:00",
+        "kind": "login_failed",
+        "subject": "SYN-CUST-8040",
+        "amount_minor": 0
+      }
+    ]
+  },
+  {
+    "id": "EVAL-0041",
+    "name": "Cross-institution relay arrives shuffled",
+    "category": "delayed_out_of_order",
+    "split": "holdout",
+    "expected_rules": [
+      "CROSS_INSTITUTION"
+    ],
+    "author": "Z.ai parallel agent \u2014 workstream Z02",
+    "created": "2026-12-02",
+    "rationale": "A three-institution relay is listed out of chronological order. The canonical timeline still places two distinct institutions inside one ten-minute window, meeting the cross-institution definition.",
+    "events": [
+      {
+        "id": "DEMO-EVAL-0041-0",
+        "institution": "DEMO-MOMO",
+        "timestamp": "2026-11-26T02:05:00+00:00",
+        "kind": "transfer",
+        "subject": "SYN-BEN-8041",
+        "amount_minor": 300000
+      },
+      {
+        "id": "DEMO-EVAL-0041-1",
+        "institution": "DEMO-BANK-B",
+        "timestamp": "2026-11-26T02:02:00+00:00",
+        "kind": "transfer",
+        "subject": "SYN-BEN-8041",
+        "amount_minor": 310000
+      },
+      {
+        "id": "DEMO-EVAL-0041-2",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-11-26T02:00:00+00:00",
+        "kind": "transfer",
+        "subject": "SYN-BEN-8041",
+        "amount_minor": 320000
+      }
+    ]
+  },
+  {
+    "id": "EVAL-0042",
+    "name": "Late-arriving reconciliation mismatch record",
+    "category": "delayed_out_of_order",
+    "split": "dev",
+    "expected_rules": [
+      "LEDGER_INTEGRITY"
+    ],
+    "author": "Z.ai parallel agent \u2014 workstream Z02",
+    "created": "2026-12-02",
+    "rationale": "The reconciliation mismatch is supplied first even though it occurred last, modelling a delayed arrival. Detection operates on the canonical timeline, so arrival delay does not change the outcome: the reported mismatch must be flagged.",
+    "events": [
+      {
+        "id": "DEMO-EVAL-0042-0",
+        "institution": "DEMO-BANK-B",
+        "timestamp": "2026-11-26T03:10:00+00:00",
+        "kind": "ledger_mismatch",
+        "subject": "SYN-RECON-8042",
+        "amount_minor": 0
+      },
+      {
+        "id": "DEMO-EVAL-0042-1",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-11-26T03:00:00+00:00",
+        "kind": "normal",
+        "subject": "SYN-ACC-8042",
+        "amount_minor": 0
+      },
+      {
+        "id": "DEMO-EVAL-0042-2",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-11-26T03:02:00+00:00",
+        "kind": "transfer",
+        "subject": "SYN-BEN-8042",
+        "amount_minor": 15000
+      }
+    ],
+    "notes": "Documents delayed-arrival semantics: the event model has no arrival-time concept; only timestamps matter."
+  },
+  {
+    "id": "EVAL-0043",
+    "name": "Two subjects' events interleaved out of order",
+    "category": "delayed_out_of_order",
+    "split": "dev",
+    "expected_rules": [
+      "AUTH_ANOMALY",
+      "CROSS_INSTITUTION"
+    ],
+    "author": "Z.ai parallel agent \u2014 workstream Z02",
+    "created": "2026-12-02",
+    "rationale": "Events for a brute-force subject and a relay beneficiary are interleaved non-chronologically. Sorting restores each subject's timeline, so both the AUTH_ANOMALY and CROSS_INSTITUTION definitions are met despite the scrambled delivery.",
+    "events": [
+      {
+        "id": "DEMO-EVAL-0043-0",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-11-26T04:03:00+00:00",
+        "kind": "login_success",
+        "subject": "SYN-CUST-8043A",
+        "amount_minor": 0
+      },
+      {
+        "id": "DEMO-EVAL-0043-1",
+        "institution": "DEMO-MOMO",
+        "timestamp": "2026-11-26T04:04:00+00:00",
+        "kind": "transfer",
+        "subject": "SYN-BEN-8043B",
+        "amount_minor": 90000
+      },
+      {
+        "id": "DEMO-EVAL-0043-2",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-11-26T04:01:00+00:00",
+        "kind": "login_failed",
+        "subject": "SYN-CUST-8043A",
+        "amount_minor": 0
+      },
+      {
+        "id": "DEMO-EVAL-0043-3",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-11-26T04:00:00+00:00",
+        "kind": "transfer",
+        "subject": "SYN-BEN-8043B",
+        "amount_minor": 95000
+      },
+      {
+        "id": "DEMO-EVAL-0043-4",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-11-26T04:02:00+00:00",
+        "kind": "login_failed",
+        "subject": "SYN-CUST-8043A",
+        "amount_minor": 0
+      },
+      {
+        "id": "DEMO-EVAL-0043-5",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-11-26T04:00:00+00:00",
+        "kind": "login_failed",
+        "subject": "SYN-CUST-8043A",
+        "amount_minor": 0
+      }
+    ]
+  },
+  {
+    "id": "EVAL-0044",
+    "name": "Order-independence pair of EVAL-0040",
+    "category": "delayed_out_of_order",
+    "split": "holdout",
+    "expected_rules": [
+      "AUTH_ANOMALY"
+    ],
+    "author": "Z.ai parallel agent \u2014 workstream Z02",
+    "created": "2026-12-02",
+    "rationale": "The same qualifying burst as EVAL-0040 arrives in yet another permutation (success, last failure, first failure, middle failure). This pair documents order-independence: identical event content in any arrival permutation yields the identical canonical outcome.",
+    "events": [
+      {
+        "id": "DEMO-EVAL-0044-0",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-11-26T05:04:00+00:00",
+        "kind": "login_success",
+        "subject": "SYN-CUST-8044",
+        "amount_minor": 0
+      },
+      {
+        "id": "DEMO-EVAL-0044-1",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-11-26T05:02:00+00:00",
+        "kind": "login_failed",
+        "subject": "SYN-CUST-8044",
+        "amount_minor": 0
+      },
+      {
+        "id": "DEMO-EVAL-0044-2",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-11-26T05:00:00+00:00",
+        "kind": "login_failed",
+        "subject": "SYN-CUST-8044",
+        "amount_minor": 0
+      },
+      {
+        "id": "DEMO-EVAL-0044-3",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-11-26T05:01:00+00:00",
+        "kind": "login_failed",
+        "subject": "SYN-CUST-8044",
+        "amount_minor": 0
+      }
+    ]
+  },
+  {
+    "id": "EVAL-0045",
+    "name": "Third failure exactly ten minutes before success",
+    "category": "time_boundary",
+    "split": "dev",
+    "expected_rules": [
+      "AUTH_ANOMALY"
+    ],
+    "author": "Z.ai parallel agent \u2014 workstream Z02",
+    "created": "2026-12-02",
+    "rationale": "The oldest of the three failures lands exactly ten minutes and zero seconds before the success. The AUTH_ANOMALY definition's window ending at the success is boundary-inclusive, so the third failure counts and the threat is met.",
+    "events": [
+      {
+        "id": "DEMO-EVAL-0045-0",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-11-25T12:02:00+00:00",
+        "kind": "login_failed",
+        "subject": "SYN-CUST-9045",
+        "amount_minor": 0
+      },
+      {
+        "id": "DEMO-EVAL-0045-1",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-11-25T12:06:00+00:00",
+        "kind": "login_failed",
+        "subject": "SYN-CUST-9045",
+        "amount_minor": 0
+      },
+      {
+        "id": "DEMO-EVAL-0045-2",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-11-25T12:11:00+00:00",
+        "kind": "login_failed",
+        "subject": "SYN-CUST-9045",
+        "amount_minor": 0
+      },
+      {
+        "id": "DEMO-EVAL-0045-3",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-11-25T12:12:00+00:00",
+        "kind": "login_success",
+        "subject": "SYN-CUST-9045",
+        "amount_minor": 0
+      }
+    ],
+    "notes": "The 12:02:00 failure is the decisive boundary event; an exclusive boundary would leave only two qualifying failures."
+  },
+  {
+    "id": "EVAL-0046",
+    "name": "Third failure ten minutes and one second before success",
+    "category": "time_boundary",
+    "split": "holdout",
+    "expected_rules": [],
+    "author": "Z.ai parallel agent \u2014 workstream Z02",
+    "created": "2026-12-02",
+    "rationale": "The oldest failure is ten minutes and one second before the success, just outside the inclusive window, leaving only two qualifying failures. The three-or-more threshold is therefore not met and no threat is present.",
+    "events": [
+      {
+        "id": "DEMO-EVAL-0046-0",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-11-25T13:01:59+00:00",
+        "kind": "login_failed",
+        "subject": "SYN-CUST-9046",
+        "amount_minor": 0
+      },
+      {
+        "id": "DEMO-EVAL-0046-1",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-11-25T13:06:00+00:00",
+        "kind": "login_failed",
+        "subject": "SYN-CUST-9046",
+        "amount_minor": 0
+      },
+      {
+        "id": "DEMO-EVAL-0046-2",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-11-25T13:11:00+00:00",
+        "kind": "login_failed",
+        "subject": "SYN-CUST-9046",
+        "amount_minor": 0
+      },
+      {
+        "id": "DEMO-EVAL-0046-3",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-11-25T13:12:00+00:00",
+        "kind": "login_success",
+        "subject": "SYN-CUST-9046",
+        "amount_minor": 0
+      }
+    ],
+    "notes": "Boundary control for EVAL-0045: one second further away changes the outcome."
+  },
+  {
+    "id": "EVAL-0047",
+    "name": "Failures clustered just inside the window edge",
+    "category": "time_boundary",
+    "split": "dev",
+    "expected_rules": [
+      "AUTH_ANOMALY"
+    ],
+    "author": "Z.ai parallel agent \u2014 workstream Z02",
+    "created": "2026-12-02",
+    "rationale": "All three failures sit inside the ten minutes ending at the success \u2014 the oldest is nine minutes thirty seconds before it. The threat is met with the oldest failure clearly inside but close to the boundary.",
+    "events": [
+      {
+        "id": "DEMO-EVAL-0047-0",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-11-25T14:02:30+00:00",
+        "kind": "login_failed",
+        "subject": "SYN-CUST-9047",
+        "amount_minor": 0
+      },
+      {
+        "id": "DEMO-EVAL-0047-1",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-11-25T14:05:00+00:00",
+        "kind": "login_failed",
+        "subject": "SYN-CUST-9047",
+        "amount_minor": 0
+      },
+      {
+        "id": "DEMO-EVAL-0047-2",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-11-25T14:11:00+00:00",
+        "kind": "login_failed",
+        "subject": "SYN-CUST-9047",
+        "amount_minor": 0
+      },
+      {
+        "id": "DEMO-EVAL-0047-3",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-11-25T14:12:00+00:00",
+        "kind": "login_success",
+        "subject": "SYN-CUST-9047",
+        "amount_minor": 0
+      }
+    ]
+  },
+  {
+    "id": "EVAL-0048",
+    "name": "Exactly two failures \u2014 the count boundary",
+    "category": "time_boundary",
+    "split": "dev",
+    "expected_rules": [],
+    "author": "Z.ai parallel agent \u2014 workstream Z02",
+    "created": "2026-12-02",
+    "rationale": "Exactly two failures precede the success within the window. The definition requires three or more, so two is the count boundary below which no threat exists.",
+    "events": [
+      {
+        "id": "DEMO-EVAL-0048-0",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-11-25T15:00:00+00:00",
+        "kind": "login_failed",
+        "subject": "SYN-CUST-9048",
+        "amount_minor": 0
+      },
+      {
+        "id": "DEMO-EVAL-0048-1",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-11-25T15:01:00+00:00",
+        "kind": "login_failed",
+        "subject": "SYN-CUST-9048",
+        "amount_minor": 0
+      },
+      {
+        "id": "DEMO-EVAL-0048-2",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-11-25T15:03:00+00:00",
+        "kind": "login_success",
+        "subject": "SYN-CUST-9048",
+        "amount_minor": 0
+      }
+    ]
+  },
+  {
+    "id": "EVAL-0049",
+    "name": "Three failures but one outside the window",
+    "category": "time_boundary",
+    "split": "dev",
+    "expected_rules": [],
+    "author": "Z.ai parallel agent \u2014 workstream Z02",
+    "created": "2026-12-02",
+    "rationale": "Although three failures exist for the subject, the earliest is twenty-six minutes before the success \u2014 outside the ten-minute window \u2014 leaving only two qualifying failures. The definition is not met.",
+    "events": [
+      {
+        "id": "DEMO-EVAL-0049-0",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-11-25T15:42:00+00:00",
+        "kind": "login_failed",
+        "subject": "SYN-CUST-9049",
+        "amount_minor": 0
+      },
+      {
+        "id": "DEMO-EVAL-0049-1",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-11-25T16:04:00+00:00",
+        "kind": "login_failed",
+        "subject": "SYN-CUST-9049",
+        "amount_minor": 0
+      },
+      {
+        "id": "DEMO-EVAL-0049-2",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-11-25T16:05:00+00:00",
+        "kind": "login_failed",
+        "subject": "SYN-CUST-9049",
+        "amount_minor": 0
+      },
+      {
+        "id": "DEMO-EVAL-0049-3",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-11-25T16:08:00+00:00",
+        "kind": "login_success",
+        "subject": "SYN-CUST-9049",
+        "amount_minor": 0
+      }
+    ]
+  },
+  {
+    "id": "EVAL-0050",
+    "name": "Cross-institution transfers exactly ten minutes apart",
+    "category": "time_boundary",
+    "split": "dev",
+    "expected_rules": [
+      "CROSS_INSTITUTION"
+    ],
+    "author": "Z.ai parallel agent \u2014 workstream Z02",
+    "created": "2026-12-02",
+    "rationale": "The second transfer lands exactly ten minutes after the first, on the inclusive boundary of the window ending at it. Both institutions are inside the window, so the cross-institution definition is met.",
+    "events": [
+      {
+        "id": "DEMO-EVAL-0050-0",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-11-25T17:00:00+00:00",
+        "kind": "transfer",
+        "subject": "SYN-BEN-9050",
+        "amount_minor": 175000
+      },
+      {
+        "id": "DEMO-EVAL-0050-1",
+        "institution": "DEMO-BANK-B",
+        "timestamp": "2026-11-25T17:10:00+00:00",
+        "kind": "transfer",
+        "subject": "SYN-BEN-9050",
+        "amount_minor": 175000
+      }
+    ]
+  },
+  {
+    "id": "EVAL-0051",
+    "name": "Cross-institution transfers ten minutes one second apart",
+    "category": "time_boundary",
+    "split": "dev",
+    "expected_rules": [],
+    "author": "Z.ai parallel agent \u2014 workstream Z02",
+    "created": "2026-12-02",
+    "rationale": "One extra second beyond the ten-minute boundary separates the transfers, so the window ending at the second transfer contains only one institution. The definition is not met.",
+    "events": [
+      {
+        "id": "DEMO-EVAL-0051-0",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-11-25T18:00:00+00:00",
+        "kind": "transfer",
+        "subject": "SYN-BEN-9051",
+        "amount_minor": 175000
+      },
+      {
+        "id": "DEMO-EVAL-0051-1",
+        "institution": "DEMO-MOMO",
+        "timestamp": "2026-11-25T18:10:01+00:00",
+        "kind": "transfer",
+        "subject": "SYN-BEN-9051",
+        "amount_minor": 175000
+      }
+    ],
+    "notes": "Boundary control for EVAL-0050."
+  },
+  {
+    "id": "EVAL-0052",
+    "name": "Second transfer eleven minutes after the first",
+    "category": "time_boundary",
+    "split": "holdout",
+    "expected_rules": [],
+    "author": "Z.ai parallel agent \u2014 workstream Z02",
+    "created": "2026-12-02",
+    "rationale": "The two transfers to one beneficiary at different institutions are eleven minutes apart, comfortably outside the ten-minute window. The cross-institution definition is not met.",
+    "events": [
+      {
+        "id": "DEMO-EVAL-0052-0",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-11-25T19:00:00+00:00",
+        "kind": "transfer",
+        "subject": "SYN-BEN-9052",
+        "amount_minor": 220000
+      },
+      {
+        "id": "DEMO-EVAL-0052-1",
+        "institution": "DEMO-MOMO",
+        "timestamp": "2026-11-25T19:11:00+00:00",
+        "kind": "transfer",
+        "subject": "SYN-BEN-9052",
+        "amount_minor": 215000
+      }
+    ]
+  },
+  {
+    "id": "EVAL-0053",
+    "name": "Cross pattern re-forms after the window closes",
+    "category": "time_boundary",
+    "split": "dev",
+    "expected_rules": [
+      "CROSS_INSTITUTION"
+    ],
+    "author": "Z.ai parallel agent \u2014 workstream Z02",
+    "created": "2026-12-02",
+    "rationale": "A first cross-institution pair completes at minute three. The pattern then leaves the window and re-forms as a fresh pair at minutes twenty and twenty-four. The definition flags the subject at most once per timeline, so the ground truth remains a single cross-institution detection.",
+    "events": [
+      {
+        "id": "DEMO-EVAL-0053-0",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-11-25T20:00:00+00:00",
+        "kind": "transfer",
+        "subject": "SYN-BEN-9053",
+        "amount_minor": 130000
+      },
+      {
+        "id": "DEMO-EVAL-0053-1",
+        "institution": "DEMO-BANK-B",
+        "timestamp": "2026-11-25T20:03:00+00:00",
+        "kind": "transfer",
+        "subject": "SYN-BEN-9053",
+        "amount_minor": 129000
+      },
+      {
+        "id": "DEMO-EVAL-0053-2",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-11-25T20:20:00+00:00",
+        "kind": "transfer",
+        "subject": "SYN-BEN-9053",
+        "amount_minor": 128000
+      },
+      {
+        "id": "DEMO-EVAL-0053-3",
+        "institution": "DEMO-MOMO",
+        "timestamp": "2026-11-25T20:24:00+00:00",
+        "kind": "transfer",
+        "subject": "SYN-BEN-9053",
+        "amount_minor": 127000
+      }
+    ],
+    "notes": "Exercises window re-entry and the once-per-subject suppression of repeated cross-institution firing."
+  },
+  {
+    "id": "EVAL-0054",
+    "name": "Full attack chain: brute force, relay, mismatch",
+    "category": "composite",
+    "split": "dev",
+    "expected_rules": [
+      "AUTH_ANOMALY",
+      "CROSS_INSTITUTION",
+      "LEDGER_INTEGRITY"
+    ],
+    "author": "Z.ai parallel agent \u2014 workstream Z02",
+    "created": "2026-12-02",
+    "rationale": "A realistic chain: a compromised login, a same-beneficiary relay through two institutions, and an unrelated reconciliation discrepancy. All three threat definitions are independently met on this timeline.",
+    "events": [
+      {
+        "id": "DEMO-EVAL-0054-0",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-11-24T22:00:00+00:00",
+        "kind": "login_failed",
+        "subject": "SYN-CUST-9054",
+        "amount_minor": 0
+      },
+      {
+        "id": "DEMO-EVAL-0054-1",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-11-24T22:01:00+00:00",
+        "kind": "login_failed",
+        "subject": "SYN-CUST-9054",
+        "amount_minor": 0
+      },
+      {
+        "id": "DEMO-EVAL-0054-2",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-11-24T22:02:00+00:00",
+        "kind": "login_failed",
+        "subject": "SYN-CUST-9054",
+        "amount_minor": 0
+      },
+      {
+        "id": "DEMO-EVAL-0054-3",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-11-24T22:03:00+00:00",
+        "kind": "login_success",
+        "subject": "SYN-CUST-9054",
+        "amount_minor": 0
+      },
+      {
+        "id": "DEMO-EVAL-0054-4",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-11-24T22:04:00+00:00",
+        "kind": "transfer",
+        "subject": "SYN-BEN-9054",
+        "amount_minor": 500000
+      },
+      {
+        "id": "DEMO-EVAL-0054-5",
+        "institution": "DEMO-MOMO",
+        "timestamp": "2026-11-24T22:06:00+00:00",
+        "kind": "transfer",
+        "subject": "SYN-BEN-9054",
+        "amount_minor": 495000
+      },
+      {
+        "id": "DEMO-EVAL-0054-6",
+        "institution": "DEMO-BANK-B",
+        "timestamp": "2026-11-24T22:09:00+00:00",
+        "kind": "ledger_mismatch",
+        "subject": "SYN-RECON-9054",
+        "amount_minor": 0
+      }
+    ]
+  },
+  {
+    "id": "EVAL-0055",
+    "name": "Two subjects, two independent patterns",
+    "category": "composite",
+    "split": "holdout",
+    "expected_rules": [
+      "AUTH_ANOMALY",
+      "CROSS_INSTITUTION"
+    ],
+    "author": "Z.ai parallel agent \u2014 workstream Z02",
+    "created": "2026-12-02",
+    "rationale": "One subject completes a three-failure login burst while a different beneficiary subject relays between institutions. Both the AUTH_ANOMALY and CROSS_INSTITUTION definitions are met on separate timelines.",
+    "events": [
+      {
+        "id": "DEMO-EVAL-0055-0",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-11-24T23:00:00+00:00",
+        "kind": "login_failed",
+        "subject": "SYN-CUST-9055P",
+        "amount_minor": 0
+      },
+      {
+        "id": "DEMO-EVAL-0055-1",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-11-24T23:01:00+00:00",
+        "kind": "login_failed",
+        "subject": "SYN-CUST-9055P",
+        "amount_minor": 0
+      },
+      {
+        "id": "DEMO-EVAL-0055-2",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-11-24T23:02:00+00:00",
+        "kind": "login_failed",
+        "subject": "SYN-CUST-9055P",
+        "amount_minor": 0
+      },
+      {
+        "id": "DEMO-EVAL-0055-3",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-11-24T23:03:00+00:00",
+        "kind": "login_success",
+        "subject": "SYN-CUST-9055P",
+        "amount_minor": 0
+      },
+      {
+        "id": "DEMO-EVAL-0055-4",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-11-24T23:02:00+00:00",
+        "kind": "transfer",
+        "subject": "SYN-BEN-9055Q",
+        "amount_minor": 64000
+      },
+      {
+        "id": "DEMO-EVAL-0055-5",
+        "institution": "DEMO-MOMO",
+        "timestamp": "2026-11-24T23:05:00+00:00",
+        "kind": "transfer",
+        "subject": "SYN-BEN-9055Q",
+        "amount_minor": 62000
+      }
+    ]
+  },
+  {
+    "id": "EVAL-0056",
+    "name": "Account drain with recon noise",
+    "category": "composite",
+    "split": "dev",
+    "expected_rules": [
+      "AUTH_ANOMALY",
+      "CROSS_INSTITUTION"
+    ],
+    "author": "Z.ai parallel agent \u2014 workstream Z02",
+    "created": "2026-12-02",
+    "rationale": "A compromised login is followed by a rapid near-total drain through two institutions, with a benign normal event as noise. Both the authentication and cross-institution definitions are met; the noise must not suppress anything.",
+    "events": [
+      {
+        "id": "DEMO-EVAL-0056-0",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-11-24T20:00:00+00:00",
+        "kind": "login_failed",
+        "subject": "SYN-CUST-9056",
+        "amount_minor": 0
+      },
+      {
+        "id": "DEMO-EVAL-0056-1",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-11-24T20:01:00+00:00",
+        "kind": "login_failed",
+        "subject": "SYN-CUST-9056",
+        "amount_minor": 0
+      },
+      {
+        "id": "DEMO-EVAL-0056-2",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-11-24T20:02:00+00:00",
+        "kind": "login_failed",
+        "subject": "SYN-CUST-9056",
+        "amount_minor": 0
+      },
+      {
+        "id": "DEMO-EVAL-0056-3",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-11-24T20:03:00+00:00",
+        "kind": "login_success",
+        "subject": "SYN-CUST-9056",
+        "amount_minor": 0
+      },
+      {
+        "id": "DEMO-EVAL-0056-4",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-11-24T20:04:00+00:00",
+        "kind": "transfer",
+        "subject": "SYN-BEN-9056",
+        "amount_minor": 700000
+      },
+      {
+        "id": "DEMO-EVAL-0056-5",
+        "institution": "DEMO-MOMO",
+        "timestamp": "2026-11-24T20:05:00+00:00",
+        "kind": "transfer",
+        "subject": "SYN-BEN-9056",
+        "amount_minor": 698000
+      },
+      {
+        "id": "DEMO-EVAL-0056-6",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-11-24T20:08:00+00:00",
+        "kind": "normal",
+        "subject": "SYN-CUST-9056",
+        "amount_minor": 0
+      }
+    ]
+  },
+  {
+    "id": "EVAL-0057",
+    "name": "Ledger mismatch during an authentication anomaly",
+    "category": "composite",
+    "split": "dev",
+    "expected_rules": [
+      "AUTH_ANOMALY",
+      "LEDGER_INTEGRITY"
+    ],
+    "author": "Z.ai parallel agent \u2014 workstream Z02",
+    "created": "2026-12-02",
+    "rationale": "A brute-force login for one subject coincides with a reconciliation discrepancy for another. Both the AUTH_ANOMALY and LEDGER_INTEGRITY definitions are met; no cross-institution transfer pattern exists.",
+    "events": [
+      {
+        "id": "DEMO-EVAL-0057-0",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-11-24T21:00:00+00:00",
+        "kind": "login_failed",
+        "subject": "SYN-CUST-9057",
+        "amount_minor": 0
+      },
+      {
+        "id": "DEMO-EVAL-0057-1",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-11-24T21:01:00+00:00",
+        "kind": "login_failed",
+        "subject": "SYN-CUST-9057",
+        "amount_minor": 0
+      },
+      {
+        "id": "DEMO-EVAL-0057-2",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-11-24T21:02:00+00:00",
+        "kind": "login_failed",
+        "subject": "SYN-CUST-9057",
+        "amount_minor": 0
+      },
+      {
+        "id": "DEMO-EVAL-0057-3",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-11-24T21:04:00+00:00",
+        "kind": "login_success",
+        "subject": "SYN-CUST-9057",
+        "amount_minor": 0
+      },
+      {
+        "id": "DEMO-EVAL-0057-4",
+        "institution": "DEMO-BANK-B",
+        "timestamp": "2026-11-24T21:06:00+00:00",
+        "kind": "ledger_mismatch",
+        "subject": "SYN-RECON-9057",
+        "amount_minor": 0
+      }
+    ]
+  },
+  {
+    "id": "EVAL-0058",
+    "name": "Busy benign day across many subjects",
+    "category": "composite",
+    "split": "dev",
+    "expected_rules": [],
+    "author": "Z.ai parallel agent \u2014 workstream Z02",
+    "created": "2026-12-02",
+    "rationale": "A busy day of ordinary activity for several subjects: one mistyped password, two transfers to distinct beneficiaries at different institutions, and routine records. No definition is met \u2014 this is the composite negative control.",
+    "events": [
+      {
+        "id": "DEMO-EVAL-0058-0",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-11-24T09:00:00+00:00",
+        "kind": "login_failed",
+        "subject": "SYN-CUST-9058",
+        "amount_minor": 0
+      },
+      {
+        "id": "DEMO-EVAL-0058-1",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-11-24T09:02:00+00:00",
+        "kind": "login_success",
+        "subject": "SYN-CUST-9058",
+        "amount_minor": 0
+      },
+      {
+        "id": "DEMO-EVAL-0058-2",
+        "institution": "DEMO-BANK-B",
+        "timestamp": "2026-11-24T09:05:00+00:00",
+        "kind": "transfer",
+        "subject": "SYN-BEN-MARKET-9058",
+        "amount_minor": 40000
+      },
+      {
+        "id": "DEMO-EVAL-0058-3",
+        "institution": "DEMO-MOMO",
+        "timestamp": "2026-11-24T09:08:00+00:00",
+        "kind": "transfer",
+        "subject": "SYN-BEN-TELCO-9058",
+        "amount_minor": 15000
+      },
+      {
+        "id": "DEMO-EVAL-0058-4",
+        "institution": "DEMO-BANK-B",
+        "timestamp": "2026-11-24T09:10:00+00:00",
+        "kind": "normal",
+        "subject": "SYN-ACC-9058",
+        "amount_minor": 0
+      },
+      {
+        "id": "DEMO-EVAL-0058-5",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-11-24T09:11:00+00:00",
+        "kind": "login_success",
+        "subject": "SYN-CUST-9058",
+        "amount_minor": 0
+      }
+    ]
+  },
+  {
+    "id": "EVAL-0059",
+    "name": "Compromise plus benign payroll sweep",
+    "category": "composite",
+    "split": "holdout",
+    "expected_rules": [
+      "AUTH_ANOMALY"
+    ],
+    "author": "Z.ai parallel agent \u2014 workstream Z02",
+    "created": "2026-12-02",
+    "rationale": "A genuine brute-force login is labelled AUTH_ANOMALY, while the accompanying same-beneficiary transfer pair is a documented payroll sweep with benign intent, which the labeling standard declares NOT a detection pattern. The expected label is therefore authentication only, and any cross-institution alert on the sweep is an honest false positive.",
+    "events": [
+      {
+        "id": "DEMO-EVAL-0059-0",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-11-24T10:00:00+00:00",
+        "kind": "login_failed",
+        "subject": "SYN-CUST-9059",
+        "amount_minor": 0
+      },
+      {
+        "id": "DEMO-EVAL-0059-1",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-11-24T10:01:00+00:00",
+        "kind": "login_failed",
+        "subject": "SYN-CUST-9059",
+        "amount_minor": 0
+      },
+      {
+        "id": "DEMO-EVAL-0059-2",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-11-24T10:02:00+00:00",
+        "kind": "login_failed",
+        "subject": "SYN-CUST-9059",
+        "amount_minor": 0
+      },
+      {
+        "id": "DEMO-EVAL-0059-3",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-11-24T10:03:00+00:00",
+        "kind": "login_success",
+        "subject": "SYN-CUST-9059",
+        "amount_minor": 0
+      },
+      {
+        "id": "DEMO-EVAL-0059-4",
+        "institution": "DEMO-BANK-A",
+        "timestamp": "2026-11-24T10:05:00+00:00",
+        "kind": "transfer",
+        "subject": "SYN-BEN-SAL-9059",
+        "amount_minor": 200000
+      },
+      {
+        "id": "DEMO-EVAL-0059-5",
+        "institution": "DEMO-MOMO",
+        "timestamp": "2026-11-24T10:08:00+00:00",
+        "kind": "transfer",
+        "subject": "SYN-BEN-SAL-9059",
+        "amount_minor": 198000
+      }
+    ],
+    "notes": "Composite false-positive source: mixes a true positive and a deliberate false positive in one scenario."
+  }
+]
