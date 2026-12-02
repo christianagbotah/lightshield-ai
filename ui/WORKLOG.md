@@ -48,7 +48,16 @@ d435432 Add command centre shell with collapsible navigation
 414976a Add all command centre views with interactive evidence graph
 a41f5b6 Add UI contract tests for snapshot integrity and offline guarantee
 79e8538 Refresh embedded snapshot and document command centre UI
+64fa92b Refresh embedded snapshot volatile fields after final verification
+462f9d1 Finalize UI worklog with complete verification record (this log's
+        own commit)
 ```
+
+`git log` is authoritative for anything committed after this log entry.
+
+`git diff --name-status main...HEAD` lists only added files (all under
+`ui/` plus `tests/test_ui.py`); no pre-existing file is modified or
+deleted. The working tree is clean at the end of the workstream.
 
 ## Verification results (verbatim)
 
