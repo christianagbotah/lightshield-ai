@@ -5,6 +5,7 @@ from lightshield.envelope import sign_for_tenant
 from lightshield.store import LabStore
 from lightshield.identity import Identity,otp,TTL
 from lightshield.portal import Portal
+from lightshield.vault import Vault
 from lightshield.export import verify_package
 
 class IdentityTests(unittest.TestCase):
@@ -16,7 +17,7 @@ class IdentityTests(unittest.TestCase):
         self.store=LabStore(self.path,"LAB-A",self.keys)
         self.addCleanup(self.store.close)
         self.now=1800000000
-        self.ident=Identity(self.store,lambda:self.now)
+        self.ident=Identity(self.store,lambda:self.now,vault=Vault(b"v"*32))
         self.portal=Portal(self.ident,export_key=b"x"*32)
         self.pw="synthetic test password"
         self.user="LAB-USER-A"
@@ -48,7 +49,7 @@ class IdentityTests(unittest.TestCase):
         t=self.login()
         other=LabStore(self.path,"LAB-B",self.keys)
         try:
-            ident=Identity(other,lambda:self.now)
+            ident=Identity(other,lambda:self.now,vault=Vault(b"v"*32))
             with self.assertRaises(PermissionError): ident.actor(t,{"ANALYST"})
         finally: other.close()
     def test_role_and_workflow(self):

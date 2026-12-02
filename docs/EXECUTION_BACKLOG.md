@@ -13,7 +13,9 @@ Completion requires evidence; prototypes are not production acceptance.
 - [ ] Production tenant-specific key provisioning, global resource limits, quarantine retention, concurrency/load validation and asymmetric signature rotation.
 - [x] Lab case lifecycle, trusted-caller role checks, independent review, audit chaining and HMAC evidence export verification.
 - [x] Local lab password authentication (scrypt), TOTP MFA, replay prevention, account lockout, hashed session tokens, expiry/revocation and transactional role/tenant authorization facade.
-- [ ] Enterprise OIDC/SSO, phishing-resistant MFA, secure operator enrollment and recovery, encrypted secrets, distributed throttles, retention, encrypted evidence storage, asymmetric signing and external anchoring.
+- [x] Lab AES-GCM OTP and case snapshot encryption, original signed-envelope capture, snapshot audit linkage and Ed25519 checkpoint verification.
+- [x] Draft enterprise OIDC/SSO identity architecture for review.
+- [ ] Enterprise OIDC/SSO integration, phishing-resistant MFA, secure operator enrollment and recovery, HSM/key custody, distributed throttles, retention, encryption of remaining event storage and independent external anchoring.
 - [x] Initial labelled synthetic scenario corpus with explicit legitimate-transfer false-positive case and precision/recall/timing metrics.
 - [ ] Expand independent corpus, load and failure testing; validate representative data only under written authority.
 ## P1 — defensive intelligence
@@ -22,7 +24,8 @@ Completion requires evidence; prototypes are not production acceptance.
 - [x] Initial review-only risk triage with explicit ambiguous-beneficiary handling and no automated action.
 - [ ] Versioned configurable transaction-risk policies, analyst feedback, appeals and policy rollback.
 - [x] Evidence-backed synthetic relationship graph and timeline data with authenticated access.
-- [ ] Interactive graph UI, durable case evidence snapshots, notifications and operational reporting.
+- [x] Durable encrypted case evidence snapshots with supervisor integrity gate in custody-enabled lab.
+- [ ] Interactive graph UI (Z01), notifications and operational reporting.
 - [ ] Build evaluated ML models and monitoring for drift, explainability and adversarial inputs.
 - [ ] Add incident response playbooks, approval gates and recovery exercises.
 ## P2 — enterprise and pilot

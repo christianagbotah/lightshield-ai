@@ -7,6 +7,9 @@ from lightshield.core import scenario,INSTITUTIONS
 from lightshield.envelope import sign_for_tenant
 from lightshield.store import LabStore
 from lightshield.identity import Identity,otp
+from lightshield.vault import Vault
+from lightshield.custody import Custody,sign_checkpoint,verify_checkpoint
+from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 from lightshield.portal import Portal
 import time
 from lightshield.export import verify_package
@@ -22,8 +25,10 @@ def run():
             for event in scenario():
                 assert store.ingest(sign_for_tenant(event,"LAB-NATIONAL",keys[event.institution]))=="ACCEPTED"
             assert store.ingest(sign_for_tenant(scenario()[0],"LAB-NATIONAL",keys[scenario()[0].institution]))=="DUPLICATE"
-            identity=Identity(store)
-            portal=Portal(identity,export_key=export_key)
+            vault=Vault(secrets.token_bytes(32))
+            identity=Identity(store,vault=vault)
+            custody=Custody(store,vault)
+            portal=Portal(identity,export_key=export_key,custody=custody)
             def session(label,role):
                 user="LAB-USER-"+label
                 password=secrets.token_urlsafe(24)
@@ -37,10 +42,14 @@ def run():
                 cid=portal.open_case(analyst,alert["id"])
                 portal.review_case(supervisor,cid)
                 investigations.append(portal.investigation(analyst,alert["id"]))
+            snapshots=[portal.snapshot(auditor,c["id"]) for c in portal.list_cases(auditor)]
             bundle=portal.export(auditor)
             head=bundle["body"]["audit_head"]
             verified=verify_package(bundle,export_key,"LAB-NATIONAL",head)
-            if not verified: raise RuntimeError("Evidence verification failed")
+            signer=Ed25519PrivateKey.generate()
+            checkpoint=sign_checkpoint(signer,store.tenant,store.audit())
+            checkpoint_verified=verify_checkpoint(signer.public_key(),checkpoint,store.tenant,store.audit(),head)
+            if not verified or not checkpoint_verified: raise RuntimeError("Evidence verification failed")
             summary={"mode":"SYNTHETIC_ONLY","events":len(store.events()),"cases":portal.list_cases(auditor),
                      "audit_records":len(store.audit()),"export_verified_in_process":verified,"audit_head":head,
                      "limitation":"Ephemeral demonstration keys; export verification only in this process. No independent anchor."}
@@ -49,6 +58,7 @@ def run():
             (output/"lab-summary.json").write_text(json.dumps(summary,indent=2),encoding="utf-8")
             (output/"evaluation.json").write_text(json.dumps(evaluate(),indent=2),encoding="utf-8")
             (output/"investigations.json").write_text(json.dumps(investigations,indent=2),encoding="utf-8")
+            (output/"custody-summary.json").write_text(json.dumps({"mode":"SYNTHETIC_ONLY","snapshot_count":len(snapshots),"signature_verified_in_process":checkpoint_verified,"snapshot_digests":[s["digest"] for s in snapshots],"limitation":"Ephemeral local signer; no independent external anchor."},indent=2),encoding="utf-8")
             print(json.dumps(summary,indent=2))
         finally: store.close()
 

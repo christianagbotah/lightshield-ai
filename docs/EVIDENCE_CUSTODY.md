@@ -1,0 +1,8 @@
+# Synthetic evidence custody — v0.5
+
+- The operator supplies a random 32-byte AES-GCM vault key from outside the database. Record-specific associated data binds ciphertext to tenant, purpose and identifier. This protects OTP seeds and case snapshots, not every SQLite table.
+- A case snapshot freezes the alert, referenced events and original authenticated event envelopes. It is captured inside the same database transaction as case creation in the custody-enabled Portal. The supervisor must successfully read and verify the snapshot before review.
+- The snapshot digest is linked in the audit chain. Ed25519 signs an audit head, sequence, tenant and key ID. A verifier must receive the trusted public key and expected checkpoint head over an independent channel. An attacker able to replace both trusted inputs can substitute a new history.
+- The integrated demo uses ephemeral local keys, so it demonstrates the mechanism, not independent anchoring or legal chain of custody. A key custodian, trusted timestamp/append-only external service, rotation, revocation, backup and recovery procedures are mandatory for a real pilot.
+- Existing unencrypted laboratory OTP records fail closed and require a deliberate re-enrollment process. There are no live users. Do not silently migrate or reuse real secrets.
+- Original event envelopes, normalized events, audit rows and cases remain plaintext in the lab database; encryption of the entire event store and retention controls remain outstanding. The raw case service and optional compatibility path are trusted local APIs, not public authorization boundaries.
