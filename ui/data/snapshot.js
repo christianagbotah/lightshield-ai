@@ -561,7 +561,7 @@ window.LIGHTSHIELD_SNAPSHOT = {
     ],
     "audit_records": 25,
     "export_verified_in_process": true,
-    "audit_head": "d744c8212eeec54bcd41d15d645d3bce7a05d532d7c17edb45a6a771054eaee6",
+    "audit_head": "f71167ac8c9eca3be9d6a54ff456f53789edec9fec754fc7bad2f69102125f82",
     "limitation": "Ephemeral demonstration keys; export verification only in this process. No independent anchor."
   },
   "evaluation": {
@@ -574,7 +574,7 @@ window.LIGHTSHIELD_SNAPSHOT = {
     "precision": 0.8571428571428571,
     "recall": 1.0,
     "false_positive_rate": 0.047619047619047616,
-    "elapsed_ms": 0.709,
+    "elapsed_ms": 0.718,
     "outcomes": [
       {
         "scenario": "normal",
@@ -651,9 +651,9 @@ window.LIGHTSHIELD_SNAPSHOT = {
     "snapshot_count": 3,
     "signature_verified_in_process": true,
     "snapshot_digests": [
-      "050b280c8894ff53b2115bf11f43bb7fa6f79f1518f3ad4bd10ab3544b1b1fc2",
-      "8f927c5d052c53bb3c5d86fa54f3b9064275ca8b8ae31b945e92567a4ab32c24",
-      "86d9f0ed9b7999ce37750d871db4c8a812965f43d2688ceb233a75bd38d4ee2c"
+      "11713cad3ddaec4eb3360eea1ccbb5c88a94f39cc2768567c0ec87d8746f4051",
+      "6e01c30f0ceb0475ab55d205292eb879ca5c9d31686319823b4faf3baf13b591",
+      "42910bc8c3b8da4bb9feff113563061d152acb6b217df22224a55ef99ae1e34e"
     ],
     "limitation": "Ephemeral local signer; no independent external anchor."
   }
