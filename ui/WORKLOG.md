@@ -48,6 +48,7 @@ d435432 Add command centre shell with collapsible navigation
 414976a Add all command centre views with interactive evidence graph
 a41f5b6 Add UI contract tests for snapshot integrity and offline guarantee
 79e8538 Refresh embedded snapshot and document command centre UI
+2d35ed1 Add UI execution worklog with verification record
 64fa92b Refresh embedded snapshot volatile fields after final verification
 ```
 
