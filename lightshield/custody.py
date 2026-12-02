@@ -9,7 +9,7 @@ from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey,
 from cryptography.hazmat.primitives import serialization
 from cryptography.exceptions import InvalidSignature
 from lightshield.core import canonical,digest
-from lightshield.envelope import verify_for_tenant
+from lightshield.connector import verify_source
 from dataclasses import asdict
 from lightshield.cases import require
 from lightshield.store import verify_audit
@@ -50,7 +50,7 @@ class Custody:
                 row_envelope=s.db.execute("SELECT envelope FROM events WHERE tenant=? AND id=?",(s.tenant,event["id"])).fetchone()
                 if not row_envelope: raise ValueError("Missing original envelope")
                 envelope=json.loads(row_envelope[0])
-                if asdict(verify_for_tenant(envelope,s.tenant,s.keys))!=event:
+                if asdict(verify_source(envelope,s.tenant,s.keys,s.connector_keys))!=event:
                     raise PermissionError("Original envelope differs from stored event")
                 source_envelopes.append(envelope)
             body={"version":1,"mode":"SYNTHETIC_ONLY","tenant":s.tenant,"case_id":case_id,

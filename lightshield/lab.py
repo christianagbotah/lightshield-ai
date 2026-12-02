@@ -8,7 +8,8 @@ from lightshield.envelope import sign_for_tenant
 from lightshield.store import LabStore
 from lightshield.identity import Identity,otp
 from lightshield.vault import Vault
-from lightshield.custody import Custody,sign_checkpoint,verify_checkpoint
+from lightshield.custody import Custody,sign_checkpoint,verify_checkpoint,public_bytes
+from lightshield.connector import ConnectorKey,ConnectorRegistry,sign_connector
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 from lightshield.portal import Portal
 import time
@@ -21,11 +22,19 @@ def run():
     keys={source:secrets.token_bytes(32) for source in INSTITUTIONS}
     export_key=secrets.token_bytes(32)
     with tempfile.TemporaryDirectory(prefix="lightshield-") as td:
-        store=LabStore(Path(td)/"events.sqlite","LAB-NATIONAL",keys)
+        institution_signer=Ed25519PrivateKey.generate()
+        issued=int(time.time())
+        connector_keys=ConnectorRegistry([ConnectorKey("LAB-NATIONAL","DEMO-BANK-A","LAB-KEY-A",
+            public_bytes(institution_signer.public_key()),issued-60,issued+600)])
+        store=LabStore(Path(td)/"events.sqlite","LAB-NATIONAL",keys,connector_keys=connector_keys)
+        def envelope(event):
+            if event.institution=="DEMO-BANK-A":
+                return sign_connector(event,store.tenant,"LAB-KEY-A",institution_signer,issued)
+            return sign_for_tenant(event,store.tenant,keys[event.institution])
         try:
             for event in scenario():
-                assert store.ingest(sign_for_tenant(event,"LAB-NATIONAL",keys[event.institution]))=="ACCEPTED"
-            assert store.ingest(sign_for_tenant(scenario()[0],"LAB-NATIONAL",keys[scenario()[0].institution]))=="DUPLICATE"
+                assert store.ingest(envelope(event))=="ACCEPTED"
+            assert store.ingest(envelope(scenario()[0]))=="DUPLICATE"
             vault=Vault(secrets.token_bytes(32))
             identity=Identity(store,vault=vault)
             custody=Custody(store,vault)
@@ -52,10 +61,10 @@ def run():
             checkpoint_verified=verify_checkpoint(signer.public_key(),checkpoint,store.tenant,store.audit(),head)
             v2=portal.export_v2(auditor,signer)
             v2_head=store.audit()[-1]["hash"]
-            v2_verified=verify_package_v2(v2,signer.public_key(),store.tenant,v2_head,source_keys=keys)
+            v2_verified=verify_package_v2(v2,signer.public_key(),store.tenant,v2_head,source_keys=keys,connector_keys=connector_keys)
             if not verified or not checkpoint_verified or not v2_verified: raise RuntimeError("Evidence verification failed")
             summary={"mode":"SYNTHETIC_ONLY","events":len(store.events()),"cases":portal.list_cases(auditor),
-                     "audit_records":len(store.audit()),"export_verified_in_process":verified,"v2_export_verified":v2_verified,"audit_head":v2_head,
+                     "audit_records":len(store.audit()),"export_verified_in_process":verified,"v2_export_verified":v2_verified,"connector_signature_count":sum(e["version"]==3 for e in v2["payload"]["source_envelopes"]),"audit_head":v2_head,
                      "limitation":"Ephemeral demonstration keys; export verification only in this process. No independent anchor."}
             output=Path("build");output.mkdir(exist_ok=True)
             (output/"index.html").write_text(render(store.report()),encoding="utf-8")

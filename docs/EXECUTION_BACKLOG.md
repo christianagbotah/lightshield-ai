@@ -45,3 +45,6 @@ Completion requires evidence; prototypes are not production acceptance.
 - [x] Bounded synthetic ingestion, durable attempt budget, per-tenant event/quarantine/audit caps, duplicate-field rejection, concurrent admission tests; see docs/INGESTION_LIMITS.md.
 - [ ] Database-wide resource bounds, audited suppression monitoring, externally anchored retention/rotation, distributed throttling and failure/load qualification.
 - [ ] Review Z01/Z02/Z03 separately, then integrate on verified commits; no hosted CI.
+
+- [x] Synthetic Ed25519 institutional connector v3, key-scoped admission, freshness, HMAC downgrade rejection, original signature custody and mixed-source offline verification. See docs/INSTITUTION_CONNECTOR.md.
+- [ ] Durable independently governed key registry, mTLS transport, external key custody, trusted timestamps, revocation distribution and institutional pilot approval.

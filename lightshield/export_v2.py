@@ -9,7 +9,7 @@ from dataclasses import asdict
 from lightshield.core import Event, analyze, canonical, digest
 from lightshield.cases import Cases, require
 from lightshield.custody import sign_checkpoint, verify_checkpoint
-from lightshield.envelope import verify_for_tenant
+from lightshield.connector import ConnectorRegistry,verify_source
 from lightshield.store import verify_audit
 
 MAX_EVENTS=1000
@@ -26,7 +26,7 @@ def _unique(rows, key):
     _require(len(result)==len(rows))
     return result
 
-def _validate_payload(payload,audit,tenant,source_keys=None):
+def _validate_payload(payload,audit,tenant,source_keys=None,connector_keys=None):
     _require(set(payload)=={"version","mode","tenant","report","cases","snapshots","source_envelopes"})
     _require(type(payload["version"]) is int and payload["version"]==2 and payload["mode"]=="SYNTHETIC_ONLY" and payload["tenant"]==tenant)
     report=payload["report"]
@@ -68,8 +68,8 @@ def _validate_payload(payload,audit,tenant,source_keys=None):
         inner=envelope["inner"];event=inner["event"];eid=event["id"]
         _require(eid not in envelope_map and eid in event_map and event==event_map[eid])
         _require(envelope["tenant"]==tenant and inner["source"]==event["institution"] and accepted[eid]["source"]==event["institution"] and digest(envelope)==accepted[eid]["fingerprint"])
-        if source_keys is not None:
-            _require(asdict(verify_for_tenant(envelope,tenant,source_keys))==event)
+        if source_keys is not None or connector_keys is not None:
+            _require(asdict(verify_source(envelope,tenant,source_keys or {},connector_keys if connector_keys is not None else ConnectorRegistry()))==event)
         envelope_map[eid]=envelope
     _require(set(envelope_map)==set(event_map))
     seen=set()
@@ -103,7 +103,7 @@ def package_v2(store,actor,custody,signer):
                  "source_envelopes":[json.loads(row[0]) for row in store.db.execute("SELECT envelope FROM events WHERE tenant=? ORDER BY id",(store.tenant,))]}
         prior=store.audit()
         _require(verify_audit(prior,store.tenant,prior[-1]["hash"] if prior else "0"*64))
-        _validate_payload(payload,prior,store.tenant,store.keys)
+        _validate_payload(payload,prior,store.tenant,store.keys,store.connector_keys)
         store._audit("EVIDENCE_EXPORT_V2",{"actor":actor.id,"payload_digest":digest(payload)})
         audit=store.audit()
         checkpoint=sign_checkpoint(signer,store.tenant,audit)
@@ -111,7 +111,7 @@ def package_v2(store,actor,custody,signer):
         _require(len(canonical(bundle))<=MAX_BYTES)
         return bundle
 
-def verify_package_v2(bundle,public_key,expected_tenant,expected_audit_head,*,source_keys=None):
+def verify_package_v2(bundle,public_key,expected_tenant,expected_audit_head,*,source_keys=None,connector_keys=None):
     """Offline validation. A True result is not a legal custody certification."""
     try:
         _require(isinstance(expected_tenant,str) and re.fullmatch(r"LAB-[A-Z0-9-]{1,40}",expected_tenant))
@@ -122,7 +122,7 @@ def verify_package_v2(bundle,public_key,expected_tenant,expected_audit_head,*,so
         _require(verify_checkpoint(public_key,bundle["checkpoint"],expected_tenant,audit,expected_audit_head))
         last=audit[-1]["body"]
         _require(last["action"]=="EVIDENCE_EXPORT_V2" and last["detail"]["payload_digest"]==digest(payload))
-        _validate_payload(payload,audit,expected_tenant,source_keys)
+        _validate_payload(payload,audit,expected_tenant,source_keys,connector_keys)
         return True
     except (ValueError,TypeError,KeyError,AttributeError,IndexError,OverflowError,RecursionError):
         return False
