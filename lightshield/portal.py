@@ -1,0 +1,47 @@
+"""Authenticated local lab facade. Never expose raw store or Cases to remote users."""
+from lightshield.cases import Cases
+from lightshield.identity import ROLES
+from lightshield.export import package
+
+class Portal:
+    def __init__(self,identity,*,export_key=None):
+        if export_key is not None and (type(export_key) is not bytes or len(export_key)<32):
+            raise ValueError("Invalid configured export key")
+        self.identity=identity
+        self._store=identity.store
+        self._cases=Cases(self._store)
+        self._export_key=export_key
+
+    def report(self,token):
+        with self._store.transaction():
+            self.identity.actor(token,ROLES)
+            return self._store.report()
+
+    def list_cases(self,token):
+        with self._store.transaction():
+            return self._cases.list(self.identity.actor(token,ROLES))
+
+    def open_case(self,token,alert):
+        with self._store.transaction():
+            return self._cases.open(self.identity.actor(token,{"ANALYST"}),alert)
+
+    def review_case(self,token,case):
+        with self._store.transaction():
+            return self._cases.review(self.identity.actor(token,{"SUPERVISOR"}),case)
+
+    def close_case(self,token,case):
+        with self._store.transaction():
+            return self._cases.close(self.identity.actor(token,{"SUPERVISOR"}),case)
+
+    def export(self,token):
+        with self._store.transaction():
+            actor=self.identity.actor(token,{"AUDITOR"})
+            if self._export_key is None: raise RuntimeError("No export key configured")
+            return package(self._store,actor,self._export_key)
+
+    def investigation(self,token,alert_id):
+        from lightshield.investigation import relationship_graph,risk_recommendation
+        report=self.report(token)
+        graph=relationship_graph(report,alert_id)
+        alert=next(a for a in report["alerts"] if a["id"]==alert_id)
+        return {"graph":graph,"triage":risk_recommendation(alert,report["events"])}

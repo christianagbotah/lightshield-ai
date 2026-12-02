@@ -6,8 +6,10 @@ from pathlib import Path
 from lightshield.core import scenario,INSTITUTIONS
 from lightshield.envelope import sign_for_tenant
 from lightshield.store import LabStore
-from lightshield.cases import Actor,Cases
-from lightshield.export import package,verify_package
+from lightshield.identity import Identity,otp
+from lightshield.portal import Portal
+import time
+from lightshield.export import verify_package
 from lightshield.demo import render
 from lightshield.evaluate import evaluate
 
@@ -20,24 +22,33 @@ def run():
             for event in scenario():
                 assert store.ingest(sign_for_tenant(event,"LAB-NATIONAL",keys[event.institution]))=="ACCEPTED"
             assert store.ingest(sign_for_tenant(scenario()[0],"LAB-NATIONAL",keys[scenario()[0].institution]))=="DUPLICATE"
-            cases=Cases(store)
-            analyst=Actor("LAB-USER-ANALYST","ANALYST")
-            supervisor=Actor("LAB-USER-SUPERVISOR","SUPERVISOR")
-            auditor=Actor("LAB-USER-AUDITOR","AUDITOR")
-            for alert in store.report()["alerts"]:
-                cid=cases.open(analyst,alert["id"])
-                cases.review(supervisor,cid)
-            bundle=package(store,auditor,export_key)
+            identity=Identity(store)
+            portal=Portal(identity,export_key=export_key)
+            def session(label,role):
+                user="LAB-USER-"+label
+                password=secrets.token_urlsafe(24)
+                key=identity.provision(user,role,password)
+                return identity.login(user,password,otp(key,int(time.time())//30))
+            analyst=session("ANALYST","ANALYST")
+            supervisor=session("SUPERVISOR","SUPERVISOR")
+            auditor=session("AUDITOR","AUDITOR")
+            investigations=[]
+            for alert in portal.report(analyst)["alerts"]:
+                cid=portal.open_case(analyst,alert["id"])
+                portal.review_case(supervisor,cid)
+                investigations.append(portal.investigation(analyst,alert["id"]))
+            bundle=portal.export(auditor)
             head=bundle["body"]["audit_head"]
             verified=verify_package(bundle,export_key,"LAB-NATIONAL",head)
             if not verified: raise RuntimeError("Evidence verification failed")
-            summary={"mode":"SYNTHETIC_ONLY","events":len(store.events()),"cases":cases.list(auditor),
+            summary={"mode":"SYNTHETIC_ONLY","events":len(store.events()),"cases":portal.list_cases(auditor),
                      "audit_records":len(store.audit()),"export_verified_in_process":verified,"audit_head":head,
                      "limitation":"Ephemeral demonstration keys; export verification only in this process. No independent anchor."}
             output=Path("build");output.mkdir(exist_ok=True)
             (output/"index.html").write_text(render(store.report()),encoding="utf-8")
             (output/"lab-summary.json").write_text(json.dumps(summary,indent=2),encoding="utf-8")
             (output/"evaluation.json").write_text(json.dumps(evaluate(),indent=2),encoding="utf-8")
+            (output/"investigations.json").write_text(json.dumps(investigations,indent=2),encoding="utf-8")
             print(json.dumps(summary,indent=2))
         finally: store.close()
 

@@ -12,14 +12,17 @@ Completion requires evidence; prototypes are not production acceptance.
 - [x] Lab SQLite ingestion, tenant-scoped queries, HMAC verification, durable deduplication, schema version, per-source accepted-event rate limit and quarantine fingerprints; tenant-bound HMAC envelope v2.
 - [ ] Production tenant-specific key provisioning, global resource limits, quarantine retention, concurrency/load validation and asymmetric signature rotation.
 - [x] Lab case lifecycle, trusted-caller role checks, independent review, audit chaining and HMAC evidence export verification.
-- [ ] Implement real authenticated identities, MFA, enforceable tenant authorization, retention, encrypted evidence storage, asymmetric signing and external anchoring.
+- [x] Local lab password authentication (scrypt), TOTP MFA, replay prevention, account lockout, hashed session tokens, expiry/revocation and transactional role/tenant authorization facade.
+- [ ] Enterprise OIDC/SSO, phishing-resistant MFA, secure operator enrollment and recovery, encrypted secrets, distributed throttles, retention, encrypted evidence storage, asymmetric signing and external anchoring.
 - [x] Initial labelled synthetic scenario corpus with explicit legitimate-transfer false-positive case and precision/recall/timing metrics.
 - [ ] Expand independent corpus, load and failure testing; validate representative data only under written authority.
 ## P1 — defensive intelligence
 - [ ] Develop privacy-preserving institutional identity correlation with reviewed data-sharing design.
 - [ ] Connect approved lab-only security telemetry; develop correlation rules and threat feeds with provenance.
-- [ ] Build transaction-risk policy simulator, review workflows, analyst feedback, appeals and policy rollback.
-- [ ] Add case management, timelines, relationship visualizations, notifications and reporting.
+- [x] Initial review-only risk triage with explicit ambiguous-beneficiary handling and no automated action.
+- [ ] Versioned configurable transaction-risk policies, analyst feedback, appeals and policy rollback.
+- [x] Evidence-backed synthetic relationship graph and timeline data with authenticated access.
+- [ ] Interactive graph UI, durable case evidence snapshots, notifications and operational reporting.
 - [ ] Build evaluated ML models and monitoring for drift, explainability and adversarial inputs.
 - [ ] Add incident response playbooks, approval gates and recovery exercises.
 ## P2 — enterprise and pilot
