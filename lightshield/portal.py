@@ -27,3 +27,10 @@ class Portal:
 
     def export(self,token,key):
         return package(self._store,self.identity.actor(token,{"AUDITOR"}),key)
+
+    def investigation(self,token,alert_id):
+        from lightshield.investigation import relationship_graph,risk_recommendation
+        report=self.report(token)
+        graph=relationship_graph(report,alert_id)
+        alert=next(a for a in report["alerts"] if a["id"]==alert_id)
+        return {"graph":graph,"triage":risk_recommendation(alert,report["events"])}
