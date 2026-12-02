@@ -48,3 +48,6 @@ Completion requires evidence; prototypes are not production acceptance.
 
 - [x] Synthetic Ed25519 institutional connector v3, key-scoped admission, freshness, HMAC downgrade rejection, original signature custody and mixed-source offline verification. See docs/INSTITUTION_CONNECTOR.md.
 - [ ] Durable independently governed key registry, mTLS transport, external key custody, trusted timestamps, revocation distribution and institutional pilot approval.
+
+- [x] Minimized synthetic intelligence exchange: frozen daily aggregates, small-group suppression, independent authenticated approval, signed recipient-bound release and audit commitments. See docs/INTELLIGENCE_EXCHANGE.md.
+- [ ] Independently reviewed disclosure controls, encrypted transport, recipient governance, retention and privacy-preserving identity matching feasibility.
