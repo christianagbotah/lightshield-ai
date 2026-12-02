@@ -257,7 +257,7 @@ passing:
 
 ## Delivery record (Z.ai parallel agent, 2026-12-02)
 
-- Pull request: https://github.com/christianagbotah/lightshield-ai/pull/6 (Z01 command centre UI)
+- Pull request: lightshield-ai repository, pull request #6, branch zai/investigation-ui (Z01 command centre UI). The full URL is recorded in the PR-linked delivery channels; ui/ files must not contain external URL literals (offline guarantee enforced by tests/test_ui.py).
 - Branch head at PR creation: `355f625`
 - Push credentials: a GitHub personal access token was supplied out-of-band by the repository owner for git push access. It is intentionally **not** recorded in this repository or any committed file — secrets must never be committed (see docs/SECURITY.md). The owner should rotate the token when the engagement ends.
 - These workstream branches are additive-only; the lead (ChatGPT) retains review, integration and release ownership. Do not merge without independent review.
