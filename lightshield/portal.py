@@ -4,13 +4,16 @@ from lightshield.identity import ROLES
 from lightshield.export import package
 
 class Portal:
-    def __init__(self,identity,*,export_key=None):
+    def __init__(self,identity,*,export_key=None,custody=None):
         if export_key is not None and (type(export_key) is not bytes or len(export_key)<32):
             raise ValueError("Invalid configured export key")
         self.identity=identity
         self._store=identity.store
         self._cases=Cases(self._store)
         self._export_key=export_key
+        self._custody=custody
+        if custody is not None and custody.store is not self._store:
+            raise ValueError("Custody tenant mismatch")
 
     def report(self,token):
         with self._store.transaction():
@@ -23,11 +26,16 @@ class Portal:
 
     def open_case(self,token,alert):
         with self._store.transaction():
-            return self._cases.open(self.identity.actor(token,{"ANALYST"}),alert)
+            actor=self.identity.actor(token,{"ANALYST"})
+            case=self._cases.open(actor,alert)
+            if self._custody is not None: self._custody.capture(actor,case)
+            return case
 
     def review_case(self,token,case):
         with self._store.transaction():
-            return self._cases.review(self.identity.actor(token,{"SUPERVISOR"}),case)
+            actor=self.identity.actor(token,{"SUPERVISOR"})
+            if self._custody is not None: self._custody.read(actor,case)
+            return self._cases.review(actor,case)
 
     def close_case(self,token,case):
         with self._store.transaction():
@@ -45,3 +53,9 @@ class Portal:
         graph=relationship_graph(report,alert_id)
         alert=next(a for a in report["alerts"] if a["id"]==alert_id)
         return {"graph":graph,"triage":risk_recommendation(alert,report["events"])}
+
+    def snapshot(self,token,case):
+        with self._store.transaction():
+            actor=self.identity.actor(token,ROLES)
+            if self._custody is None: raise RuntimeError("Custody unavailable")
+            return self._custody.read(actor,case)

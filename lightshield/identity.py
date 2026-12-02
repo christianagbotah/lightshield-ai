@@ -38,9 +38,10 @@ def token_hash(token):
     return hashlib.sha256(token.encode()).hexdigest()
 
 class Identity:
-    def __init__(self,store,clock=time.time):
+    def __init__(self,store,clock=time.time,*,vault):
         self.store=store
         self.clock=clock
+        self.vault=vault
         store.db.executescript(SCHEMA)
 
     def provision(self,user_id,role,password):
@@ -51,7 +52,7 @@ class Identity:
         ph=_hash_password(password,salt)
         key=secrets.token_bytes(20)
         with self.store.transaction():
-            self.store.db.execute("INSERT INTO lab_users(tenant,id,role,salt,password_hash,otp_key) VALUES(?,?,?,?,?,?)",(self.store.tenant,user_id,role,salt,ph,key))
+            self.store.db.execute("INSERT INTO lab_users(tenant,id,role,salt,password_hash,otp_key) VALUES(?,?,?,?,?,?)",(self.store.tenant,user_id,role,salt,ph,self.vault.seal(key,self.store.tenant,"otp",user_id)))
             self.store._audit("USER_PROVISION",{"actor":user_id,"role":role})
         return key
 
@@ -64,7 +65,8 @@ class Identity:
             try: candidate=_hash_password(password,salt)
             except ValueError: candidate=_hash_password("invalid-password",salt)
             if row and row[6] and row[5]<=now:
-                salt,ph,key,last,failures,locked,enabled=row
+                salt,ph,sealed,last,failures,locked,enabled=row
+                key=self.vault.open(sealed,self.store.tenant,"otp",user_id)
                 valid_password=isinstance(password,str) and 12<=len(password)<=128 and hmac.compare_digest(candidate,ph)
                 step=now//30
                 matched=next((s for s in (step-1,step,step+1) if s>=0 and s>last and isinstance(code,str) and re.fullmatch(r"[0-9]{6}",code) and hmac.compare_digest(otp(key,s),code)),None)
