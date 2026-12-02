@@ -51,3 +51,6 @@ Completion requires evidence; prototypes are not production acceptance.
 
 - [x] Minimized synthetic intelligence exchange: frozen daily aggregates, small-group suppression, independent authenticated approval, signed recipient-bound release and audit commitments. See docs/INTELLIGENCE_EXCHANGE.md.
 - [ ] Independently reviewed disclosure controls, encrypted transport, recipient governance, retention and privacy-preserving identity matching feasibility.
+
+- [x] Synthetic incident tabletop: case-bound fixed playbooks, assigned analyst/supervisor, exact-digest approval, rejection, exercise outcome, audit replay and closure gates. See docs/INCIDENT_RESPONSE.md.
+- [ ] Versioned remediation retries, independently verified recovery evidence, incident replay in offline evidence verifier, external audit anchoring and authorized operational response design.
