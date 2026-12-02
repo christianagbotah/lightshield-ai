@@ -59,6 +59,17 @@ class LabStore:
 
     @contextmanager
     def transaction(self):
+        if self.db.in_transaction:
+            # Nested application operation under the outer authenticated transaction.
+            self.db.execute("SAVEPOINT lab_nested")
+            try:
+                yield
+                self.db.execute("RELEASE lab_nested")
+            except BaseException:
+                self.db.execute("ROLLBACK TO lab_nested")
+                self.db.execute("RELEASE lab_nested")
+                raise
+            return
         self.db.execute("BEGIN IMMEDIATE")
         try:
             yield

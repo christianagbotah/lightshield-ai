@@ -23,7 +23,7 @@ def run():
                 assert store.ingest(sign_for_tenant(event,"LAB-NATIONAL",keys[event.institution]))=="ACCEPTED"
             assert store.ingest(sign_for_tenant(scenario()[0],"LAB-NATIONAL",keys[scenario()[0].institution]))=="DUPLICATE"
             identity=Identity(store)
-            portal=Portal(identity)
+            portal=Portal(identity,export_key=export_key)
             def session(label,role):
                 user="LAB-USER-"+label
                 password=secrets.token_urlsafe(24)
@@ -37,7 +37,7 @@ def run():
                 cid=portal.open_case(analyst,alert["id"])
                 portal.review_case(supervisor,cid)
                 investigations.append(portal.investigation(analyst,alert["id"]))
-            bundle=portal.export(auditor,export_key)
+            bundle=portal.export(auditor)
             head=bundle["body"]["audit_head"]
             verified=verify_package(bundle,export_key,"LAB-NATIONAL",head)
             if not verified: raise RuntimeError("Evidence verification failed")

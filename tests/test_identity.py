@@ -17,7 +17,7 @@ class IdentityTests(unittest.TestCase):
         self.addCleanup(self.store.close)
         self.now=1800000000
         self.ident=Identity(self.store,lambda:self.now)
-        self.portal=Portal(self.ident)
+        self.portal=Portal(self.ident,export_key=b"x"*32)
         self.pw="synthetic test password"
         self.user="LAB-USER-A"
         self.key=self.ident.provision(self.user,"ANALYST",self.pw)
@@ -61,12 +61,22 @@ class IdentityTests(unittest.TestCase):
         s=self.ident.login("LAB-USER-S",self.pw,otp(key,self.now//30))
         self.portal.review_case(s,case)
         self.portal.close_case(s,case)
-        with self.assertRaises(PermissionError): self.portal.export(s,b"x"*32)
+        with self.assertRaises(PermissionError): self.portal.export(s)
         key=self.ident.provision("LAB-USER-E","AUDITOR",self.pw)
         a=self.ident.login("LAB-USER-E",self.pw,otp(key,self.now//30))
-        b=self.portal.export(a,b"x"*32)
+        b=self.portal.export(a)
         self.assertTrue(verify_package(b,b"x"*32,"LAB-A",b["body"]["audit_head"]))
         self.assertEqual(self.portal.list_cases(a)[0]["state"],"CLOSED")
     def test_session_secret_not_stored(self):
         t=self.login()
         self.assertNotEqual(self.store.db.execute("SELECT token_hash FROM lab_sessions").fetchone()[0],t)
+    def test_transaction_rollback(self):
+        t=self.login()
+        with self.assertRaises(ValueError): self.portal.open_case(t,"missing")
+        self.assertFalse(self.store.db.in_transaction)
+        self.assertEqual(self.portal.list_cases(t),[])
+    def test_export_key_not_user_supplied(self):
+        key=self.ident.provision("LAB-USER-E","AUDITOR",self.pw)
+        t=self.ident.login("LAB-USER-E",self.pw,otp(key,self.now//30))
+        with self.assertRaises(RuntimeError): Portal(self.ident).export(t)
+        with self.assertRaises(TypeError): self.portal.export(t,b"z"*32)

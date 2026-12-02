@@ -20,3 +20,5 @@ python3 -m lightshield.lab
 python3 -m lightshield.evaluate
 ```
 The integrated run creates a temporary private SQLite database and random ephemeral keys; it verifies the export internally, then writes a summary and evaluation to build/. It is not a persistent service. The store is logically scoped by tenant but requires real authentication, production tenant-specific key provisioning, encryption, retention controls and resource limits before accepting untrusted input. Trusted caller roles are not authenticated user identities.
+
+The v0.4 local lab demonstrates password + TOTP MFA, expiring opaque sessions and tenant-scoped role checks through the Portal facade. It is not a network service; trusted operator enrollment and raw store access must never be exposed to remote callers. OTP keys are stored unencrypted in the private lab database. Graph data represents observed synthetic relationships only, not attribution; risk scores are illustrative rules and never execute a financial action.
