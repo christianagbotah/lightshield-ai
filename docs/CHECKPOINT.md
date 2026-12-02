@@ -16,3 +16,5 @@ Version 0.5: core branch adds encrypted OTP seeds and case snapshots, source env
 2026-12-02 — Added a conservative VPS CI admission guard to defer new LightShield test workloads during resource contention. Five policy checks passed; actual workload admission depends on live host capacity. No other repository or service changed.
 
 2026-12-02 — Candidate branches #9 and #10 implement v2 evidence export and bounded ingestion (66 and 73 local tests respectively). Central CI exact-head verification pending. Institutional connector candidate adds Ed25519 source envelopes with tenant/key/freshness binding and original-signature custody; static key configuration only. Z01–Z03 corrections requested on PRs #6–#8. No production merge or institutional connections authorized.
+
+2026-12-02 — Institutional connector PR #11 (81 local tests) pending isolated CI. Next candidate: minimized daily synthetic intelligence exchange, frozen proposals, independent supervisor approval, source/recipient binding and signed aggregate only. No identity-level linkage or external sharing.

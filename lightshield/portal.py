@@ -4,7 +4,7 @@ from lightshield.identity import ROLES
 from lightshield.export import package
 
 class Portal:
-    def __init__(self,identity,*,export_key=None,custody=None):
+    def __init__(self,identity,*,export_key=None,custody=None,exchange=None):
         if export_key is not None and (type(export_key) is not bytes or len(export_key)<32):
             raise ValueError("Invalid configured export key")
         self.identity=identity
@@ -12,6 +12,8 @@ class Portal:
         self._cases=Cases(self._store)
         self._export_key=export_key
         self._custody=custody
+        self._exchange=exchange
+        if exchange is not None and exchange.store is not self._store:raise ValueError('Exchange tenant mismatch')
         if custody is not None and custody.store is not self._store:
             raise ValueError("Custody tenant mismatch")
 
@@ -67,3 +69,23 @@ class Portal:
             actor=self.identity.actor(token,ROLES)
             if self._custody is None: raise RuntimeError("Custody unavailable")
             return self._custody.read(actor,case)
+
+
+    def propose_exchange(self,token,source,day):
+        with self._store.transaction():
+            actor=self.identity.actor(token,{"ANALYST"})
+            if self._exchange is None:raise RuntimeError("Exchange unavailable")
+            return self._exchange.propose(actor,source,day)
+
+    def approve_exchange(self,token,source,day,expected_digest):
+        with self._store.transaction():
+            actor=self.identity.actor(token,{"SUPERVISOR"})
+            if self._exchange is None:raise RuntimeError("Exchange unavailable")
+            return self._exchange.approve(actor,source,day,expected_digest)
+
+
+    def review_exchange(self,token,source,day):
+        with self._store.transaction():
+            actor=self.identity.actor(token,{"SUPERVISOR"})
+            if self._exchange is None:raise RuntimeError("Exchange unavailable")
+            return self._exchange.review_proposal(actor,source,day)
