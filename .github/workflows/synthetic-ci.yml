@@ -1,15 +1,10 @@
 name: Synthetic lab CI
-on:
-  push:
-  pull_request:
+on: [push, pull_request]
 permissions:
   contents: read
-concurrency:
-  group: synthetic-ci-${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
 jobs:
   synthetic-tests:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955 # v4.3.0

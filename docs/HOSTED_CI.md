@@ -5,10 +5,10 @@ standard GitHub-hosted Actions because the shared VPS has no admissible CI slots
 This supersedes the VPS-only CI instructions for LightShield. The old runner
 and historical results remain documented, but are not the primary merge gate.
 
-The standard ubuntu-24.04 workflow runs unit tests, dependency checks, demo and
+The standard ubuntu-latest workflow runs unit tests, dependency checks, demo and
 synthetic lab on pushes and pull requests. Official actions are pinned to exact
 commits, token permissions are read-only, checkout credentials are not retained,
-and redundant runs are cancelled. No privileged pull_request_target, self-hosted
+and jobs have a ten-minute timeout. No privileged pull_request_target, self-hosted
 runner, deployment credentials, secrets, caches, uploaded artifacts or automatic
 deployment. Logs and repository contents are public: synthetic data only.
 GitHub-hosted execution is not the old network-disabled sandbox.
