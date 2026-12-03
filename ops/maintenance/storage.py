@@ -98,6 +98,13 @@ def check_processes():
 
 def candidates():
     tracked = set(git("ls-files").splitlines())
+    magic = {"311": importlib.util.MAGIC_NUMBER}
+    legacy_python = Path("/usr/bin/python3.9")
+    if legacy_python.is_file():
+        magic["39"] = bytes.fromhex(subprocess.check_output(
+            [str(legacy_python), "-I", "-B", "-c",
+             "import importlib.util; print(importlib.util.MAGIC_NUMBER.hex())"],
+            text=True).strip())
     files = []
     directories = []
     build = ROOT / "build"
@@ -133,11 +140,16 @@ def candidates():
                 dirs.remove(d)
                 directories.append(sub)
                 for f in sorted(sub.iterdir()):
-                    if not re.fullmatch(r"[A-Za-z0-9_.-]+\.cpython-311(?:\.opt-[0-9]+)?\.pyc", f.name):
+                    match = re.fullmatch(r"([A-Za-z0-9_]+)\.cpython-(39|311)(?:\.opt-[0-9]+)?\.pyc", f.name)
+                    if not match or match[2] not in magic:
                         continue
+                    source = sub.parent / (match[1] + ".py")
+                    if not source.is_file() or str(source.relative_to(ROOT)) not in tracked:
+                        continue
+                    safe_path(source)
                     safe_path(f)
                     with f.open("rb") as stream:
-                        require(stream.read(4) == importlib.util.MAGIC_NUMBER, "Unknown bytecode")
+                        require(stream.read(4) == magic[match[2]], "Unknown bytecode")
                     files.append(f)
     for f in files:
         rel = str(f.relative_to(ROOT))

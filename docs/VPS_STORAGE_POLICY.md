@@ -26,7 +26,7 @@ verified release assets or rollback procedure exists yet.
 ## Implemented maintenance
 Authorized operator uses `python3.11 ops/maintenance/storage.py` (dry run),
 then `--apply` only after reviewing the plan. Exact project-owned generated
-synthetic output and CPython 3.11 caches only; no force removal, no recursive
+synthetic output and verified CPython 3.9 and 3.11 caches with preserved tracked source only; no force removal, no recursive
 deletion, no symlink traversal, no tracked/untracked source removal.
 Checks canonical origin, clean checkout, one worktree, file ownership/type,
 ignored-file status, known synthetic output shape, and active process references.
