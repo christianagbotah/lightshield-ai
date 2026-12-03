@@ -20,3 +20,5 @@ Version 0.5: core branch adds encrypted OTP seeds and case snapshots, source env
 2026-12-02 — Institutional connector PR #11 (81 local tests) pending isolated CI. Next candidate: minimized daily synthetic intelligence exchange, frozen proposals, independent supervisor approval, source/recipient binding and signed aggregate only. No identity-level linkage or external sharing.
 
 2026-12-02 — Incident-response tabletop candidate follows PR #12. Fixed case-evidence-bound plans, independent approval and simulated closure only. Z01–Z03 remote heads unchanged; Z.ai reports local Z01 corrections pending canonical integration. No operational containment or external incident response.
+
+2026-12-03 — Evidence witness candidate stacked on PR #13. Ten focused witness tests passed locally (0.412 s), including signed fork, rollback, stale pin, restart, tenant/key substitution, and Evidence V2 binding. The previous 99-test suite was verified on PR #13, not rerun in this round because VPS resources remain constrained. Hosted CI PR #14 still failed before job creation; no replacement VPS build queued. Z.ai corrections archive not received. No production merge or deployment.
