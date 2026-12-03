@@ -54,3 +54,8 @@ Completion requires evidence; prototypes are not production acceptance.
 
 - [x] Synthetic incident tabletop: case-bound fixed playbooks, assigned analyst/supervisor, exact-digest approval, rejection, exercise outcome, audit replay and closure gates. See docs/INCIDENT_RESPONSE.md.
 - [ ] Versioned remediation retries, independently verified recovery evidence, incident replay in offline evidence verifier, external audit anchoring and authorized operational response design.
+
+## Core follow-up — 2026-12-03
+- [x] Offline synthetic evidence witness: independently configured source/witness keys, prefix-extension verification, signed chained receipts, external previous-receipt pin, persistent monotonic acceptance and Evidence V2 binding tests. See docs/EVIDENCE_WITNESS.md.
+- [ ] Independent operator/key custody and receipt retention, confidential authorized transport, key rotation, lost-acknowledgement reconciliation, trusted timestamp and recovery acceptance.
+- [ ] Hosted CI restoration PR #14 remains unverified; Z004/Z005 archive receipt and integration outstanding. Supersede VPS-only build policy with owner-directed hosted CI when verified.
