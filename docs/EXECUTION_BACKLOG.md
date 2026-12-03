@@ -59,3 +59,9 @@ Completion requires evidence; prototypes are not production acceptance.
 - [x] Offline synthetic evidence witness: independently configured source/witness keys, prefix-extension verification, signed chained receipts, external previous-receipt pin, persistent monotonic acceptance and Evidence V2 binding tests. See docs/EVIDENCE_WITNESS.md.
 - [ ] Independent operator/key custody and receipt retention, confidential authorized transport, key rotation, lost-acknowledgement reconciliation, trusted timestamp and recovery acceptance.
 - [ ] Hosted CI restoration PR #14 remains unverified; Z004/Z005 archive receipt and integration outstanding. Supersede VPS-only build policy with owner-directed hosted CI when verified.
+
+## VPS storage governance — 2026-12-03
+- [x] Project-scoped audit, canonical source preservation, two-release retention policy and dry-run/explicit-apply maintenance for generated synthetic files; see docs/VPS_STORAGE_POLICY.md.
+- [ ] Restore hosted CI, then review retirement of redundant local development dependencies and legacy runner with verified recovery evidence.
+- [ ] Before first runtime deployment, implement locked release inventory, published immutable artifact checksums, verified rollback and post-health retention; no release deletion until those gates exist.
+- [ ] Integrate operator-reviewed storage maintenance with future deployment and existing read-only central monitoring; no new shared deletion job.
