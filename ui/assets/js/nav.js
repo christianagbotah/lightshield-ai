@@ -20,9 +20,10 @@
   LS.parseHash = function () {
     var hash = location.hash.replace(/^#\/?/, "");
     var parts = hash.split("/").filter(Boolean);
-    var view = parts[0] || "dashboard";
+    var allowed = ["dashboard","institutions","institution","incidents","financial","cases","investigation","about"];
+    var view = allowed.indexOf(parts[0]) >= 0 ? parts[0] : "dashboard";
     var params = {};
-    if (parts[1]) { params.alert = parts[1]; }
+    if (/^[0-9a-f]{16}$/.test(parts[1] || "")) { params.alert = parts[1]; }
     return { view: view, params: params };
   };
 
@@ -280,6 +281,6 @@
   LS.nav.initAll = function () {
     nav.init();
     nav.initSearch();
-    nav.initImport();
+    // Fixed-data preview: no import listeners.
   };
 })();

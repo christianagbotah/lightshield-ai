@@ -100,14 +100,14 @@
           sub: caseStates.REVIEWED + " reviewed · " + caseStates.OPEN + " open · " + caseStates.CLOSED + " closed" }) +
         LS.ui.kpi({ label: "Ledger mismatches", value: LS.fmtInt(LS.ledgerMismatchEvents().length), icon: "scale",
           sub: ledgerAlerts.length + " critical alert(s)", tone: "critical" }) +
-        LS.ui.kpi({ label: "Export verified", value: snapshot.labSummary.export_verified_in_process ? "YES" : "NO",
+        LS.ui.kpi({ label: "Export check (reported)", value: snapshot.labSummary.export_verified_in_process ? "YES" : "NO",
           icon: "check-circle",
-          sub: "in-process HMAC export check · " + LS.fmtInt(snapshot.labSummary.audit_records) + " audit records",
-          tone: snapshot.labSummary.export_verified_in_process ? "ok" : "critical" }) +
+          sub: "Reported by embedded lab output · " + LS.fmtInt(snapshot.labSummary.audit_records) + " audit records",
+          tone: "muted" }) +
         LS.ui.kpi({ label: "Custody snapshots", value: custody ? custody.snapshot_count : "—", icon: "lock",
-          sub: custody ? (custody.signature_verified_in_process ? "Ed25519 checkpoint verified in-process" : "signature not verified")
+          sub: custody ? (custody.signature_verified_in_process ? "Reported in-process signature check; not reverified here" : "signature not verified")
             : "custody-summary.json not provided (optional)",
-          tone: custody && custody.signature_verified_in_process ? "ok" : "muted" });
+          tone: "muted" });
 
       var evaluationGlance = LS.ui.panel({
         title: "Evaluation glance",

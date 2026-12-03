@@ -371,7 +371,7 @@
     }
 
     function uiSeverityText(alert) {
-      return alert.severity + " · " + alert.rule + " · " + alert.id;
+      return LS.esc(alert.severity) + " · " + LS.esc(alert.rule) + " · " + LS.esc(alert.id);
     }
 
     /* --------------------------- interactions -------------------------- */

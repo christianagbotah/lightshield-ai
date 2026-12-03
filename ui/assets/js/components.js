@@ -361,7 +361,7 @@
       recordRow("Case", case_ ? ui.stateChip(case_.state) + ' <code class="mono">' + LS.esc(case_.id) + "</code>"
         : '<span class="muted">No case recorded</span>') +
       recordRow("Risk triage", investigation
-        ? "Score " + investigation.triage.score + "/100 · " + investigation.triage.recommendation
+        ? "Score " + LS.esc(investigation.triage.score) + "/100 · " + LS.esc(investigation.triage.recommendation)
         : '<span class="muted">Not available</span>') +
       "</dl>" +
       (investigation ? '<button type="button" class="btn btn-primary btn-block" data-open-alert="' +

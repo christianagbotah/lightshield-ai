@@ -32,8 +32,7 @@
         ? '<dl class="record">' +
             '<div class="record-row"><dt>Snapshots</dt><dd>' + custody.snapshot_count + "</dd></div>" +
             '<div class="record-row"><dt>Checkpoint signature</dt><dd>' +
-              LS.ui.verifyBadge(custody.signature_verified_in_process,
-                custody.signature_verified_in_process ? "VERIFIED IN-PROCESS" : "NOT VERIFIED") + "</dd></div>" +
+              LS.esc(custody.signature_verified_in_process ? "Reported by lab — not independently verified here" : "Reported not verified") + "</dd></div>" +
             '<div class="record-row"><dt>Snapshot digests</dt><dd><ul class="digest-list">' +
               custody.snapshot_digests.map(function (digest) {
                 return '<li><code class="mono mono-small">' + LS.esc(digest) + "</code></li>";
@@ -59,8 +58,8 @@
               "report.json) writes five JSON files to <code class=\"mono\">build/</code>. " +
               "<code class=\"mono\">python3 ui/tools/make_snapshot.py</code> runs that pipeline in an isolated " +
               "temporary directory and embeds the result as <code class=\"mono\">ui/data/snapshot.js</code>.</dd></div>" +
-            '<div class="record-row"><dt>Refresh</dt><dd>Regenerate with <code class="mono">python3 ui/tools/' +
-              "make_snapshot.py</code> from the repository root, or use “Load lab output” in the header to import " +
+            '<div class="record-row"><dt>Refresh</dt><dd>Fixed snapshot preview. Regenerate with <code class="mono">python3 ui/tools/' +
+              "make_snapshot.py</code> from the repository root. Import disabled in this preview; source pipeline generates " +
               "the five files directly (report.json, investigations.json, lab-summary.json, evaluation.json; " +
               "custody-summary.json optional).</dd></div>" +
             '<div class="record-row"><dt>Events / alerts / cases</dt><dd>' + report.events.length +
@@ -106,7 +105,7 @@
         LS.ui.panel({ title: "Verification caveat" },
           '<p class="muted">The SHA-256 evidence chain detects changes against a trusted head. It does not ' +
           "establish legal custody, independent anchoring or authorship, and this UI is not a production " +
-          "evidence vault. Verification badges in this console are advisory development aids.</p>");
+          "evidence vault. Verification badges in this console are advisory development aids. Reported signature checks are not cryptographic verification in this viewer.</p>");
     }
   };
 })();
