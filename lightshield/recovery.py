@@ -7,6 +7,7 @@ import re
 import sqlite3
 import stat
 import tempfile
+import shutil
 
 from cryptography.exceptions import InvalidSignature
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey, Ed25519PublicKey
@@ -220,3 +221,55 @@ def verify_witness_backup(path, manifest, recovery_key, source_key,
     except (InvalidSignature, ValueError, TypeError, KeyError, AttributeError,
             OverflowError, RecursionError, sqlite3.Error, OSError):
         return False
+
+
+def restore_witness_backup(backup_path, destination, manifest, recovery_key,
+                           source_key, witness_signer, expected_tenant,
+                           expected_receipt_digest):
+    """Restore only after full offline verification; never overwrite a destination."""
+    from lightshield.witness import Witness
+
+    _require(isinstance(witness_signer, Ed25519PrivateKey))
+    witness_public = witness_signer.public_key()
+    witness_id = _key_id(witness_public)
+    _require(type(manifest) is dict and type(manifest.get("body")) is dict)
+    _require(manifest["body"].get("witness_key_id") == witness_id)
+    _require(verify_witness_backup(
+        backup_path, manifest, recovery_key, source_key,
+        {witness_id: witness_public}, expected_tenant, expected_receipt_digest,
+    ))
+    dest_arg = Path(destination)
+    parent = dest_arg.parent.resolve(strict=True)
+    pst = parent.stat()
+    _require(stat.S_ISDIR(pst.st_mode) and pst.st_uid == os.geteuid()
+             and not pst.st_mode & 0o077)
+    dest = parent / dest_arg.name
+    _require(dest.name not in {"", ".", ".."} and not dest.exists() and not dest.is_symlink())
+
+    fd, temp_name = tempfile.mkstemp(prefix=".lightshield-witness-restore-", suffix=".sqlite", dir=parent)
+    os.close(fd)
+    temp = Path(temp_name)
+    try:
+        os.chmod(temp, 0o600)
+        with Path(backup_path).open("rb") as source, temp.open("wb") as target:
+            shutil.copyfileobj(source, target, 1024 * 1024)
+            target.flush()
+            os.fsync(target.fileno())
+        _private_file(temp)
+        _require(verify_witness_backup(
+            temp, manifest, recovery_key, source_key,
+            {witness_id: witness_public}, expected_tenant, expected_receipt_digest,
+        ))
+        restored = Witness(temp, expected_tenant, source_key, witness_signer)
+        restored.close()
+        os.link(temp, dest, follow_symlinks=False)
+        temp.unlink()
+        dfd = os.open(parent, os.O_RDONLY | getattr(os, "O_DIRECTORY", 0))
+        try:
+            os.fsync(dfd)
+        finally:
+            os.close(dfd)
+        return dest
+    finally:
+        if temp.exists():
+            temp.unlink()
