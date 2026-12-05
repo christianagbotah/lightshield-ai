@@ -37,3 +37,5 @@ Version 0.5: core branch adds encrypted OTP seeds and case snapshots, source env
 2026-12-05 — Evidence witness now reconciles a committed receipt when its acknowledgement is lost, using the exact checkpoint and original externally pinned predecessor digest. Delayed retries after a later receipt are idempotent; same-sequence substitutions are rejected. Two regression tests added; hosted rerun pending.
 
 2026-12-05 — Started witness backup/recovery vertical slice on a branch stacked above the hosted-CI-verified storage-policy candidate. Adds an atomic private SQLite backup, independent Ed25519-signed manifest, external receipt pin, and offline verification of each stored witness receipt. Hosted verification pending; no real production backup or restore is claimed.
+
+2026-12-05 — Added verified witness restore: validates signed manifest and external receipt pin before copying, refuses overwrite, reopens with trusted keys and accepts a subsequent audit prefix. Isolated restore test and hosted run pending. This restores the witness receipt ledger only, not original source audit payloads or event databases.
