@@ -33,3 +33,5 @@ Version 0.5: core branch adds encrypted OTP seeds and case snapshots, source env
 2026-12-05 — Initial hosted run with new storage tests exposed two fixture-only errors: tests referenced the VPS's absolute root on GitHub runners. Fixtures now substitute their isolated temporary repository root; production ownership/device checks are unchanged. Rerun required before acceptance.
 
 2026-12-05 — Hosted CI run #24 (commit `456bb7a`) exercised 115 tests and found two test-fixture errors because the temporary test root was not assigned to the helper's configurable ROOT. Corrected both fixtures without relaxing production checks. CI workflow now also supports manual dispatch; final rerun pending.
+
+2026-12-05 — Evidence witness now reconciles a committed receipt when its acknowledgement is lost, using the exact checkpoint and original externally pinned predecessor digest. Delayed retries after a later receipt are idempotent; same-sequence substitutions are rejected. Two regression tests added; hosted rerun pending.
