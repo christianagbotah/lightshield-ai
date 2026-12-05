@@ -82,3 +82,7 @@ Completion requires evidence; prototypes are not production acceptance.
 
 - [x] Add idempotent witness lost-acknowledgement reconciliation bound to the exact checkpoint and original predecessor pin, including delayed retry after a later receipt; reject same-sequence substitutions.
 - [ ] Add key-rotation handover with old/new key dual authorization and independent trust-root update; retain historical receipt verification under archived public keys.
+
+## P0 — backup and recovery
+- [x] Add atomic private SQLite witness backup, separately signed manifest, independent external receipt-pin verification and complete signed receipt-chain validation for synthetic witness backups.
+- [ ] Perform restore drills on an isolated recovery host; verify off-server manifest and trusted-key retention; validate key-rotation and historical-key archive before production use.
