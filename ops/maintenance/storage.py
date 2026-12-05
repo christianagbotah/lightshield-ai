@@ -165,6 +165,10 @@ def main():
     args = parser.parse_args()
     require(os.geteuid() == 0, "Authorized root operator required")
     safe_path(ROOT, directory=True)
+    safe_path(LEGACY, directory=True)
+    safe_path(CONTROL, directory=True)
+    require(stat.S_IMODE(CONTROL.stat().st_mode) & 0o077 == 0,
+            "Cleanup report directory must be private")
     require(git("remote", "get-url", "origin") == ORIGIN, "Wrong repository")
     require(not git("status", "--porcelain", "--untracked-files=normal"), "Dirty checkout")
     require(len(git("worktree", "list", "--porcelain").split("worktree ")) == 2,
