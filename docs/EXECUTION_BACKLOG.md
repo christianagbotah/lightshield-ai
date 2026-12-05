@@ -59,3 +59,26 @@ Completion requires evidence; prototypes are not production acceptance.
 - [x] Offline synthetic evidence witness: independently configured source/witness keys, prefix-extension verification, signed chained receipts, external previous-receipt pin, persistent monotonic acceptance and Evidence V2 binding tests. See docs/EVIDENCE_WITNESS.md.
 - [ ] Independent operator/key custody and receipt retention, confidential authorized transport, key rotation, lost-acknowledgement reconciliation, trusted timestamp and recovery acceptance.
 - [ ] Hosted CI restoration PR #14 remains unverified; Z004/Z005 archive receipt and integration outstanding. Supersede VPS-only build policy with owner-directed hosted CI when verified.
+
+## VPS storage governance — 2026-12-03
+- [x] Project-scoped audit, canonical source preservation, two-release retention policy and dry-run/explicit-apply maintenance for generated synthetic files; see docs/VPS_STORAGE_POLICY.md.
+- [ ] Restore hosted CI, then review retirement of redundant local development dependencies and legacy runner with verified recovery evidence.
+- [ ] Before first runtime deployment, implement locked release inventory, published immutable artifact checksums, verified rollback and post-health retention; no release deletion until those gates exist.
+- [ ] Integrate operator-reviewed storage maintenance with future deployment and existing read-only central monitoring; no new shared deletion job.
+
+
+## 2026-12-05 — hosted CI and stacked integration checkpoint
+
+- [x] Add storage-maintenance regression tests for path-boundary enforcement, symlink/hard-link rejection, exact synthetic-output allowlisting, unknown bytecode retention and non-synthetic output rejection; require private audit destination ownership/mode.
+- [x] Restore a pinned-action, read-only GitHub-hosted synthetic CI workflow on `feat/restore-hosted-ci`; two consecutive hosted runs passed on `011b8348840e4b08dbf948e3ab78954a9bf9164c`.
+- [x] Add the same workflow to the latest stacked core candidate `feat/vps-storage-policy` so the complete connector → exchange → incident response → evidence witness → storage-policy tree receives hosted verification.
+- [ ] Verify the complete stacked candidate's hosted test, dependency, demo and integrated-lab jobs before considering any merge.
+- [ ] Reconcile Z.ai Z01–Z03 archive into canonical branches; archive has not yet been received in this execution environment.
+- [ ] Keep PRs #9–#16 unmerged until exact heads have independent hosted checks and code review; retain dependency order.
+
+- [x] Correct hosted-runner test fixtures to use isolated temporary repository roots; retain the production path/device ownership checks.
+
+- [ ] Complete hosted regression rerun after correcting the two test-only fixture path failures; do not accept the stack until exact-head checks pass.
+
+- [x] Add idempotent witness lost-acknowledgement reconciliation bound to the exact checkpoint and original predecessor pin, including delayed retry after a later receipt; reject same-sequence substitutions.
+- [ ] Add key-rotation handover with old/new key dual authorization and independent trust-root update; retain historical receipt verification under archived public keys.

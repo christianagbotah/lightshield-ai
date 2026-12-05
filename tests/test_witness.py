@@ -46,6 +46,36 @@ class WitnessTests(unittest.TestCase):
         self.assertEqual(second["body"]["previous_receipt"], digest(first))
         self.assertEqual(w.db.execute("SELECT COUNT(*) FROM receipts").fetchone()[0], 2)
 
+    def test_lost_acknowledgement_reconciles_exact_receipt(self):
+        w = self.open()
+        a = self.audit(2)
+        checkpoint = self.cp(a)
+        first = w.accept(checkpoint, a, expected_previous=ZERO)
+        # Simulate a response lost after the transaction committed.
+        recovered = w.accept(checkpoint, a, expected_previous=ZERO)
+        self.assertEqual(recovered, first)
+        self.assertEqual(w.db.execute("SELECT COUNT(*) FROM receipts").fetchone()[0], 1)
+
+        b = self.audit(3)
+        second = w.accept(self.cp(b), b, expected_previous=digest(first))
+        # A delayed retry may arrive after a later prefix was already witnessed.
+        historical = w.accept(checkpoint, a, expected_previous=ZERO)
+        self.assertEqual(historical, first)
+        self.assertNotEqual(historical, second)
+        self.assertEqual(w.db.execute("SELECT COUNT(*) FROM receipts").fetchone()[0], 2)
+
+    def test_lost_acknowledgement_rejects_different_checkpoint(self):
+        w = self.open()
+        a = self.audit(2)
+        first = w.accept(self.cp(a), a, expected_previous=ZERO)
+        fork = self.audit(2, variant="substituted")
+        with self.assertRaises(ValueError):
+            w.accept(self.cp(fork), fork, expected_previous=ZERO)
+        self.assertEqual(w.db.execute("SELECT COUNT(*) FROM receipts").fetchone()[0], 1)
+        self.assertEqual(w.db.execute(
+            "SELECT receipt_digest FROM receipts WHERE sequence=2"
+        ).fetchone()[0], digest(first))
+
     def test_signed_fork_and_rollback_rejected(self):
         w = self.open(); a = self.audit(3)
         first = w.accept(self.cp(a), a, expected_previous=ZERO)

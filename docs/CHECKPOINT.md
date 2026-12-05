@@ -22,3 +22,16 @@ Version 0.5: core branch adds encrypted OTP seeds and case snapshots, source env
 2026-12-02 — Incident-response tabletop candidate follows PR #12. Fixed case-evidence-bound plans, independent approval and simulated closure only. Z01–Z03 remote heads unchanged; Z.ai reports local Z01 corrections pending canonical integration. No operational containment or external incident response.
 
 2026-12-03 — Evidence witness candidate stacked on PR #13. Ten focused witness tests passed locally (0.412 s), including signed fork, rollback, stale pin, restart, tenant/key substitution, and Evidence V2 binding. The previous 99-test suite was verified on PR #13, not rerun in this round because VPS resources remain constrained. Hosted CI PR #14 still failed before job creation; no replacement VPS build queued. Z.ai corrections archive not received. No production merge or deployment.
+
+2026-12-03 — Storage policy candidate stacked on evidence witness. Project has no deployed runtime releases. Maintenance restricted to ignored, known synthetic outputs and bytecode under canonical checkout, guarded by existing CI locks and process checks. Retain development dependencies and verification logs pending hosted CI recovery. Production artifact retention/rollback integration remains a predeployment gate.
+
+
+2026-12-05 — GitHub-hosted CI is operational again on `feat/restore-hosted-ci`; two hosted runs passed at `011b8348840e4b08dbf948e3ab78954a9bf9164c`. The same read-only, pinned-action workflow has been added to the latest stacked candidate `feat/vps-storage-policy` for full-tree verification. Shared VPS currently reports 80% root filesystem utilization (65 GiB available); no further LightShield cleanup candidates identified. Z.ai Z004/Z005 archive remains unavailable in the canonical checkout; PRs #6–#8 unchanged. No merges or production deployment authorized by this checkpoint.
+
+2026-12-05 — Storage maintenance hardened to require the private root-owned audit destination; six focused tests now cover path containment, symlink/hard-link rejection, allowlisted synthetic artifacts and rejection of non-synthetic output. Latest full-stack candidate hosted CI is passing; awaiting the rerun after these maintenance changes.
+
+2026-12-05 — Initial hosted run with new storage tests exposed two fixture-only errors: tests referenced the VPS's absolute root on GitHub runners. Fixtures now substitute their isolated temporary repository root; production ownership/device checks are unchanged. Rerun required before acceptance.
+
+2026-12-05 — Hosted CI run #24 (commit `456bb7a`) exercised 115 tests and found two test-fixture errors because the temporary test root was not assigned to the helper's configurable ROOT. Corrected both fixtures without relaxing production checks. CI workflow now also supports manual dispatch; final rerun pending.
+
+2026-12-05 — Evidence witness now reconciles a committed receipt when its acknowledgement is lost, using the exact checkpoint and original externally pinned predecessor digest. Delayed retries after a later receipt are idempotent; same-sequence substitutions are rejected. Two regression tests added; hosted rerun pending.
