@@ -75,3 +75,5 @@ Completion requires evidence; prototypes are not production acceptance.
 - [ ] Verify the complete stacked candidate's hosted test, dependency, demo and integrated-lab jobs before considering any merge.
 - [ ] Reconcile Z.ai Z01–Z03 archive into canonical branches; archive has not yet been received in this execution environment.
 - [ ] Keep PRs #9–#16 unmerged until exact heads have independent hosted checks and code review; retain dependency order.
+
+- [x] Correct hosted-runner test fixtures to use isolated temporary repository roots; retain the production path/device ownership checks.
