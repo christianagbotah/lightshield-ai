@@ -171,7 +171,8 @@ def verify_witness_backup(path, manifest, recovery_key, source_key,
             "receipt_count", "last_sequence", "last_head", "last_receipt_digest",
             "database_sha256",
         })
-        _require(type(body["version"]) is int and body["version"] == 1\n                 and body["mode"] == "SYNTHETIC_ONLY")
+        _require(type(body["version"]) is int and body["version"] == 1
+                 and body["mode"] == "SYNTHETIC_ONLY")
         _require(body["tenant"] == expected_tenant)
         source_id = _key_id(source_key)
         _require(body["source_key_id"] == source_id)
@@ -183,7 +184,7 @@ def verify_witness_backup(path, manifest, recovery_key, source_key,
         _require(config[2] == body["witness_key_id"])
         _require(body["witness_key_id"] in witness_keys)
         _require(all(isinstance(k, str) and isinstance(v, Ed25519PublicKey)
-                     for k, v in witness_keys.items()))
+                     and k == _key_id(v) for k, v in witness_keys.items()))
         previous = ZERO
         last_sequence = 0
         last_head = ZERO
@@ -196,7 +197,8 @@ def verify_witness_backup(path, manifest, recovery_key, source_key,
             _require(type(sequence) is int and sequence > last_sequence)
             _require(type(rb["sequence"]) is int and rb["sequence"] == sequence)
             _require(rb["head"] == head and HEX.fullmatch(head))
-            _require(type(rb["version"]) is int and rb["version"] == 1\n                     and rb["mode"] == "SYNTHETIC_ONLY")
+            _require(type(rb["version"]) is int and rb["version"] == 1
+                     and rb["mode"] == "SYNTHETIC_ONLY")
             _require(rb["tenant"] == expected_tenant and rb["source_key_id"] == source_id)
             _require(rb["witness_key_id"] in witness_keys)
             _require(rb["previous_receipt"] == previous and HEX.fullmatch(previous))
@@ -207,7 +209,10 @@ def verify_witness_backup(path, manifest, recovery_key, source_key,
                 bytes.fromhex(receipt["signature"]), WITNESS_DOMAIN + canonical(rb)
             )
             previous, last_sequence, last_head, last_digest = fingerprint, sequence, head, fingerprint
-        _require(type(body["receipt_count"]) is int and body["receipt_count"] == len(rows))\n        _require(type(body["last_sequence"]) is int)\n        _require(isinstance(body["last_head"], str) and HEX.fullmatch(body["last_head"]))\n        _require(isinstance(body["last_receipt_digest"], str) and HEX.fullmatch(body["last_receipt_digest"]))
+        _require(type(body["receipt_count"]) is int and body["receipt_count"] == len(rows))
+        _require(type(body["last_sequence"]) is int)
+        _require(isinstance(body["last_head"], str) and HEX.fullmatch(body["last_head"]))
+        _require(isinstance(body["last_receipt_digest"], str) and HEX.fullmatch(body["last_receipt_digest"]))
         _require(type(body["last_sequence"]) is int and body["last_sequence"] == last_sequence)
         _require(body["last_head"] == last_head and body["last_receipt_digest"] == last_digest)
         _require(expected_receipt_digest == last_digest)
