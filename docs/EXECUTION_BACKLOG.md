@@ -85,4 +85,5 @@ Completion requires evidence; prototypes are not production acceptance.
 
 ## P0 — backup and recovery
 - [x] Add atomic private SQLite witness backup, separately signed manifest, independent external receipt-pin verification and complete signed receipt-chain validation for synthetic witness backups.
-- [ ] Perform restore drills on an isolated recovery host; verify off-server manifest and trusted-key retention; validate key-rotation and historical-key archive before production use.
+- [x] Add an automated isolated restore drill that verifies manifest/pin, refuses overwrite, reopens the restored witness database and accepts a subsequent prefix.
+- [ ] Perform an independently administered off-server restore drill; verify off-server manifest and trusted-key retention; validate key-rotation and historical-key archive before production use.
