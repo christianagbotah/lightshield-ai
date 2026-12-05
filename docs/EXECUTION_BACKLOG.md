@@ -77,3 +77,5 @@ Completion requires evidence; prototypes are not production acceptance.
 - [ ] Keep PRs #9–#16 unmerged until exact heads have independent hosted checks and code review; retain dependency order.
 
 - [x] Correct hosted-runner test fixtures to use isolated temporary repository roots; retain the production path/device ownership checks.
+
+- [ ] Complete hosted regression rerun after correcting the two test-only fixture path failures; do not accept the stack until exact-head checks pass.
