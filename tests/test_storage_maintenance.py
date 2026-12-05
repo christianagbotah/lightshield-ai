@@ -25,7 +25,12 @@ class StorageMaintenanceTests(unittest.TestCase):
             root = Path(tmp)
             target = root / "owned.txt"
             target.write_text("synthetic")
-            self.assertTrue(STORAGE.safe_path(target).st_size > 0)
+            old_root = STORAGE.ROOT
+            STORAGE.ROOT = root
+            try:
+                self.assertTrue(STORAGE.safe_path(target).st_size > 0)
+            finally:
+                STORAGE.ROOT = old_root
 
     def test_safe_path_rejects_symlink(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -44,8 +49,13 @@ class StorageMaintenanceTests(unittest.TestCase):
             target.write_text("synthetic")
             alias = root / "alias.txt"
             os.link(target, alias)
-            with self.assertRaises(RuntimeError):
-                STORAGE.safe_path(alias)
+            old_root = STORAGE.ROOT
+            STORAGE.ROOT = root
+            try:
+                with self.assertRaises(RuntimeError):
+                    STORAGE.safe_path(alias)
+            finally:
+                STORAGE.ROOT = old_root
 
     def make_fixture(self, root):
         (root / "lightshield" / "__pycache__").mkdir(parents=True)
