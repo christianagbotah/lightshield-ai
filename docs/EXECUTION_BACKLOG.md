@@ -68,6 +68,8 @@ Completion requires evidence; prototypes are not production acceptance.
 
 
 ## 2026-12-05 — hosted CI and stacked integration checkpoint
+
+- [x] Add storage-maintenance regression tests for path-boundary enforcement, symlink/hard-link rejection, exact synthetic-output allowlisting, unknown bytecode retention and non-synthetic output rejection; require private audit destination ownership/mode.
 - [x] Restore a pinned-action, read-only GitHub-hosted synthetic CI workflow on `feat/restore-hosted-ci`; two consecutive hosted runs passed on `011b8348840e4b08dbf948e3ab78954a9bf9164c`.
 - [x] Add the same workflow to the latest stacked core candidate `feat/vps-storage-policy` so the complete connector → exchange → incident response → evidence witness → storage-policy tree receives hosted verification.
 - [ ] Verify the complete stacked candidate's hosted test, dependency, demo and integrated-lab jobs before considering any merge.
