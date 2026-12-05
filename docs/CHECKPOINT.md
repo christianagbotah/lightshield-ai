@@ -31,3 +31,5 @@ Version 0.5: core branch adds encrypted OTP seeds and case snapshots, source env
 2026-12-05 — Storage maintenance hardened to require the private root-owned audit destination; six focused tests now cover path containment, symlink/hard-link rejection, allowlisted synthetic artifacts and rejection of non-synthetic output. Latest full-stack candidate hosted CI is passing; awaiting the rerun after these maintenance changes.
 
 2026-12-05 — Initial hosted run with new storage tests exposed two fixture-only errors: tests referenced the VPS's absolute root on GitHub runners. Fixtures now substitute their isolated temporary repository root; production ownership/device checks are unchanged. Rerun required before acceptance.
+
+2026-12-05 — Hosted CI run #24 (commit `456bb7a`) exercised 115 tests and found two test-fixture errors because the temporary test root was not assigned to the helper's configurable ROOT. Corrected both fixtures without relaxing production checks. CI workflow now also supports manual dispatch; final rerun pending.
