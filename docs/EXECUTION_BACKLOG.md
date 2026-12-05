@@ -65,3 +65,11 @@ Completion requires evidence; prototypes are not production acceptance.
 - [ ] Restore hosted CI, then review retirement of redundant local development dependencies and legacy runner with verified recovery evidence.
 - [ ] Before first runtime deployment, implement locked release inventory, published immutable artifact checksums, verified rollback and post-health retention; no release deletion until those gates exist.
 - [ ] Integrate operator-reviewed storage maintenance with future deployment and existing read-only central monitoring; no new shared deletion job.
+
+
+## 2026-12-05 — hosted CI and stacked integration checkpoint
+- [x] Restore a pinned-action, read-only GitHub-hosted synthetic CI workflow on `feat/restore-hosted-ci`; two consecutive hosted runs passed on `011b8348840e4b08dbf948e3ab78954a9bf9164c`.
+- [x] Add the same workflow to the latest stacked core candidate `feat/vps-storage-policy` so the complete connector → exchange → incident response → evidence witness → storage-policy tree receives hosted verification.
+- [ ] Verify the complete stacked candidate's hosted test, dependency, demo and integrated-lab jobs before considering any merge.
+- [ ] Reconcile Z.ai Z01–Z03 archive into canonical branches; archive has not yet been received in this execution environment.
+- [ ] Keep PRs #9–#16 unmerged until exact heads have independent hosted checks and code review; retain dependency order.
