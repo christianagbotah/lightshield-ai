@@ -27,3 +27,5 @@ Version 0.5: core branch adds encrypted OTP seeds and case snapshots, source env
 
 
 2026-12-05 — GitHub-hosted CI is operational again on `feat/restore-hosted-ci`; two hosted runs passed at `011b8348840e4b08dbf948e3ab78954a9bf9164c`. The same read-only, pinned-action workflow has been added to the latest stacked candidate `feat/vps-storage-policy` for full-tree verification. Shared VPS currently reports 80% root filesystem utilization (65 GiB available); no further LightShield cleanup candidates identified. Z.ai Z004/Z005 archive remains unavailable in the canonical checkout; PRs #6–#8 unchanged. No merges or production deployment authorized by this checkpoint.
+
+2026-12-05 — Storage maintenance hardened to require the private root-owned audit destination; six focused tests now cover path containment, symlink/hard-link rejection, allowlisted synthetic artifacts and rejection of non-synthetic output. Latest full-stack candidate hosted CI is passing; awaiting the rerun after these maintenance changes.
