@@ -151,27 +151,49 @@ class Witness:
         return seq, head, receipt, fingerprint
 
     def accept(self, checkpoint, audit, *, expected_previous):
-        """Accept only a prefix extension against an independently retained receipt head."""
+        """Accept a prefix extension and reconcile exact retries after a lost acknowledgement."""
         _require(isinstance(expected_previous, str) and HEX.fullmatch(expected_previous))
         _require(_checkpoint_valid(self.source_key, self.tenant, checkpoint, audit))
         self.db.execute("BEGIN IMMEDIATE")
         try:
             latest = self._latest()
-            _require(expected_previous == (latest[3] if latest else ZERO))
             seq, head = len(audit), checkpoint["body"]["head"]
+            checkpoint_digest = digest(checkpoint)
+
+            # A caller may have lost the response after the receipt committed.
+            # Reconcile only the exact checkpoint and exact predecessor pin.
+            existing = self.db.execute(
+                "SELECT sequence,head,body,receipt_digest FROM receipts WHERE sequence=?",
+                (seq,),
+            ).fetchone()
+            if existing:
+                old_seq, old_head, raw, fingerprint = existing
+                receipt = json.loads(raw)
+                body = receipt.get("body", {}) if type(receipt) is dict else {}
+                _require(old_seq == seq and old_head == head)
+                _require(body.get("checkpoint_digest") == checkpoint_digest
+                         and body.get("head") == head and body.get("sequence") == seq)
+                original_pin = body.get("previous_receipt")
+                current_pin_retry = bool(latest and latest[0] == seq
+                                         and expected_previous == latest[3])
+                _require(expected_previous == original_pin or current_pin_retry)
+                _require(verify_receipt(
+                    receipt, self.signer.public_key(), self.source_key, self.tenant,
+                    checkpoint, audit, fingerprint,
+                ))
+                self.db.execute("COMMIT")
+                return receipt
+
+            _require(expected_previous == (latest[3] if latest else ZERO))
             previous = ZERO
             if latest:
                 old_seq, old_head, old_receipt, previous = latest
-                _require(seq >= old_seq and audit[old_seq-1]["hash"] == old_head)
-                if seq == old_seq:
-                    _require(digest(checkpoint) == old_receipt["body"]["checkpoint_digest"])
-                    self.db.execute("COMMIT")
-                    return old_receipt
+                _require(seq > old_seq and audit[old_seq - 1]["hash"] == old_head)
             body = {
                 "version": 1, "mode": "SYNTHETIC_ONLY", "tenant": self.tenant,
                 "source_key_id": _key_id(self.source_key),
                 "witness_key_id": _key_id(self.signer.public_key()),
-                "sequence": seq, "head": head, "checkpoint_digest": digest(checkpoint),
+                "sequence": seq, "head": head, "checkpoint_digest": checkpoint_digest,
                 "previous_receipt": previous,
             }
             receipt = {"body": body, "signature": self.signer.sign(DOMAIN + canonical(body)).hex()}
