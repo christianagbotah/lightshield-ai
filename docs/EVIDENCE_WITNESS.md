@@ -46,3 +46,8 @@ independent assessment remain required. A compromised source signer before
 anchoring, compromised witness signer, or rollback of both database and
 external pin is not solved. Witness receipts attest a chain commitment, not
 the truth of every underlying event or a legal chain-of-custody certification.
+
+
+### Lost-acknowledgement recovery
+
+If a receipt transaction commits but its response is lost, a retry with the original externally retained predecessor digest and the exact same checkpoint is reconciled to the already stored receipt. Reconciliation is idempotent, including a delayed retry after a later prefix has been witnessed. A same-sequence checkpoint substitution, altered audit prefix, changed tenant or signer, or mismatched predecessor pin is rejected. The witness does not create a second receipt for a retry. This does not replace independently protected storage of the current receipt digest.
