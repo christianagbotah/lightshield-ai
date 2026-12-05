@@ -79,3 +79,6 @@ Completion requires evidence; prototypes are not production acceptance.
 - [x] Correct hosted-runner test fixtures to use isolated temporary repository roots; retain the production path/device ownership checks.
 
 - [ ] Complete hosted regression rerun after correcting the two test-only fixture path failures; do not accept the stack until exact-head checks pass.
+
+- [x] Add idempotent witness lost-acknowledgement reconciliation bound to the exact checkpoint and original predecessor pin, including delayed retry after a later receipt; reject same-sequence substitutions.
+- [ ] Add key-rotation handover with old/new key dual authorization and independent trust-root update; retain historical receipt verification under archived public keys.
